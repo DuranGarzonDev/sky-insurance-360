@@ -236,15 +236,18 @@
     $('#vehicles-view .vehicles-content').inert = true;
     $('#back-to-city').inert = true;
     $('#vehicle-film-skip').focus();
+    vehicleFilmVideo.muted = false;
     vehicleFilmVideo.currentTime = 0;
     try { await vehicleFilmVideo.play(); }
-    catch (_) { closeVehicleFilm(true); }
+    catch (_) {
+      vehicleFilmVideo.muted = true;
+      try { await vehicleFilmVideo.play(); }
+      catch (_) { closeVehicleFilm(true); }
+    }
   }
 
   function goToVehicle(key) {
-    setView('vehicles');
-    const card = document.querySelector('[data-vehicle-product="' + key + '"]');
-    if (card) playVehicleFilm(card);
+    openProduct(key);
   }
 
   function returnFromChild(focusTarget) {
@@ -789,12 +792,18 @@
     }
   }
 
+  const homeSkip = $('#home-skip');
   function playHomeVideo(source) {
+    if (reducedMotion.matches) return Promise.resolve();
     homeState = 'transition';
     homeView.classList.add('is-transitioning');
     homeTransition.src = source;
     homeTransition.classList.add('is-playing');
     homeTransition.currentTime = 0;
+    if (homeSkip) {
+      homeSkip.hidden = false;
+      homeSkip.focus();
+    }
     return new Promise(resolve => {
       let finished = false;
       const done = () => {
@@ -802,14 +811,18 @@
         finished = true;
         homeTransition.removeEventListener('ended', done);
         homeTransition.removeEventListener('error', done);
+        homeSkip?.removeEventListener('click', done);
+        homeTransition.pause();
         homeTransition.classList.remove('is-playing');
         homeView.classList.remove('is-transitioning');
+        if (homeSkip) homeSkip.hidden = true;
         homeTransition.removeAttribute('src');
         homeTransition.load();
         resolve();
       };
       homeTransition.addEventListener('ended', done, { once:true });
       homeTransition.addEventListener('error', done, { once:true });
+      homeSkip?.addEventListener('click', done, { once:true });
       homeTransition.play().catch(done);
     });
   }
@@ -845,6 +858,23 @@
     homeState = 'idle';
     returnFromChild('#hotspot-hogar');
   }
+
+  async function exitHomeDirectlyToCity() {
+    if (homeState === 'transition') return;
+    if (!$('#home-review').hidden) closeHomeReview();
+    closeHomeQuestion();
+    if (homeState === 'interior') {
+      await playHomeVideo('assets/home/leave-interior-city.mp4');
+    } else if (homeState === 'facade') {
+      await playHomeVideo('assets/home/leave-home.mp4');
+    }
+    homeState = 'idle';
+    companyDestination = false;
+    setView('city');
+    $('#hotspot-hogar').focus();
+  }
+
+  $('#home-logo-exit')?.addEventListener('click', exitHomeDirectlyToCity);
 
   $('#home-back').addEventListener('click', leaveHomeJourney);
   $('#home-hotspots').addEventListener('click', event => { const button=event.target.closest('[data-home-item]');if(button)selectHomeItem(button.dataset.homeItem); });
@@ -902,6 +932,42 @@
     if(button.dataset.homeSection==='infraestructura'&&homeState==='interior')await leaveHomeJourney();
   }));
 
+  const WORLD_FOCUS = {
+    construccion: [920 / 1600, 360 / 800],
+    transporte: [510 / 1600, 470 / 800],
+    vida: [1355 / 1600, 425 / 800],
+    pymes: [1035 / 1600, 440 / 800]
+  };
+  let savedWorldPan = null;
+  async function enterWorldWithZoom(zoneKey) {
+    const focus = WORLD_FOCUS[zoneKey];
+    if (!focus || reducedMotion.matches || cityView.hidden) {
+      openProduct(ZONES[zoneKey].product);
+      return;
+    }
+    savedWorldPan = { ...pan };
+    const w = viewport.clientWidth;
+    const h = viewport.clientHeight;
+    const targetScale = Math.min(2.3, Math.max(pan.scale * 1.45, 1.85));
+    pan.scale = targetScale;
+    pan.x = w / 2 - focus[0] * sceneSize.width * targetScale;
+    pan.y = h / 2 - focus[1] * sceneSize.height * targetScale;
+    clampPan();
+    scene.classList.add('is-world-zooming');
+    updateScene();
+    await sleep(380);
+    openProduct(ZONES[zoneKey].product);
+  }
+  $('#quote-wizard').addEventListener('close', async () => {
+    if (!savedWorldPan) return;
+    pan = { ...savedWorldPan };
+    savedWorldPan = null;
+    clampPan();
+    updateScene();
+    await sleep(380);
+    scene.classList.remove('is-world-zooming');
+  });
+
   /* Eventos de interfaz */
   document.addEventListener('click', event => {
     if (suppressClick) { event.preventDefault(); return; }
@@ -913,6 +979,10 @@
       else if (zoneTarget.dataset.zone === 'hogar') startHomeJourney();
       else if (zoneTarget.dataset.zone === 'vehiculos') setView('vehicles');
       else if (ZONES[zoneTarget.dataset.zone]?.vehicle) goToVehicle(ZONES[zoneTarget.dataset.zone].vehicle);
+      else if (['construccion', 'transporte', 'vida', 'pymes'].includes(zoneTarget.dataset.zone)) {
+        selectZone(zoneTarget.dataset.zone, false);
+        enterWorldWithZoom(zoneTarget.dataset.zone);
+      }
       else selectZone(zoneTarget.dataset.zone);
       return;
     }
@@ -950,27 +1020,30 @@
     if (!overlay.hidden) closePanel();
     if (!guide.hidden) closeGuide();
     if (companyState === 'arrived') { returnCompanyJourney(); return; }
-    if (!homeView.hidden) { leaveHomeJourney(); return; }
+    if (!homeView.hidden) { exitHomeDirectlyToCity(); return; }
     setView('city'); layoutScene(); selectZone('responsabilidad', false);
   });
-  $('#vehicle-cards').addEventListener('click', event => {
+  $('#vehicles-view').addEventListener('click', event => {
     const card = event.target.closest('[data-vehicle-product]');
-    if (card) playVehicleFilm(card);
+    if (card) openProduct(card.dataset.vehicleProduct);
   });
   vehicleFilmVideo.addEventListener('ended', () => closeVehicleFilm(true));
   vehicleFilmVideo.addEventListener('error', () => closeVehicleFilm(true));
   $('#vehicle-film-skip').addEventListener('click', () => closeVehicleFilm(true));
   $('#vehicle-film-close').addEventListener('click', () => closeVehicleFilm(false));
-  $('#back-to-city').addEventListener('click', () => {
+  const leaveVehicles = () => {
     closeVehicleFilm(false);
     returnFromChild('#hotspot-vehiculos');
-  });
+  };
+  $('#back-to-city').addEventListener('click', leaveVehicles);
+  $('#vehicles-close-x')?.addEventListener('click', leaveVehicles);
+  $('#vehicles-home-btn')?.addEventListener('click', leaveVehicles);
   $('#company-back').addEventListener('click', returnCompanyJourney);
   $('#company-allies').addEventListener('click', event => {
     const option = event.target.closest('[data-insurer]');
     if (!option) return;
     preferredInsurer = option.dataset.insurer;
-    $('#company-selected').textContent = preferredInsurer ? `Aseguradora de preferencia: ${preferredInsurer}` : 'Sin aseguradora de preferencia';
+    $('#company-selected').textContent = preferredInsurer || 'Sin preferencia';
     $('#company-allies').hidden = true;
     $('#company-services').hidden = false;
     $('#company-services [data-route]').focus();
