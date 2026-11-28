@@ -2,182 +2,437 @@
   'use strict';
 
   const field = (key, label, type = 'text', options = {}) => ({ key, label, type, ...options });
-  const select = (key, label, choices) => field(key, label, 'select', { choices });
-  const optional = (key, label, type = 'text') => field(key, label, type, { optional: true });
-  const money = (key, label, options) => field(key, label, 'number', { money: true, ...options });
-  const multi = (key, label, choices) => field(key, label, 'checkboxes', { choices, optional: true });
-  const yesNo = (key, label) => select(key, label, ['No', 'Sí']);
+  const select = (key, label, choices, options = {}) => field(key, label, 'select', { choices, ...options });
+  const optional = (key, label, type = 'text', options = {}) => field(key, label, type, { optional: true, ...options });
+  const money = (key, label, options = {}) => field(key, label, 'number', { money: true, placeholder: '$ 0', ...options });
+  const multi = (key, label, choices, options = {}) => field(key, label, 'checkboxes', { choices, optional: true, ...options });
+  const yesNo = (key, label, options = {}) => select(key, label, ['No', 'Sí'], options);
   const step = (title, ...fields) => ({ title, fields });
-  const choice = (label, description, steps) => ({ label, description, steps });
+  const metaStep = (meta, ...fields) => ({ ...meta, fields });
+  const choice = (label, description, steps, extra = {}) => ({ label, description, steps, ...extra });
+
   const contact = step('Tus datos',
-    field('name', 'Nombre de contacto'), field('phone', 'Celular / WhatsApp', 'tel'),
-    field('email', 'Correo electrónico', 'email'),
-    field('consent', 'Autorizo a Sky Insurance a usar mis datos para gestionar esta solicitud y contactarme.', 'consent')
+    field('name', 'Nombre completo', 'text', { placeholder: 'Escribe tu nombre y apellido', group: 'contact', full: true }),
+    field('phone', 'Celular / WhatsApp', 'tel', { placeholder: 'Ej. 300 123 4567', group: 'contact' }),
+    field('email', 'Correo electrónico', 'email', { placeholder: 'nombre@correo.com', group: 'contact', optional: true }),
+    field('consent', 'Autorizo el tratamiento de mis datos para gestionar esta solicitud.', 'consent', { group: 'contact' })
   );
   const company = [
-    field('company', 'Razón social o nombre del negocio'),
-    field('nit', 'NIT o identificación de la empresa'),
-    field('city', 'Ciudad o municipio')
+    field('company', 'Nombre o razón social', 'text', { placeholder: 'Ej. Comercial La Esquina' }),
+    field('nit', 'NIT o documento', 'text', { placeholder: 'Escribe el número' }),
+    field('city', 'Ciudad o municipio', 'text', { placeholder: 'Ej. Bogotá D.C.' })
   ];
   const person = [
     select('person', '¿A quién quieres asegurar?', ['A mí', 'A otra persona', 'A mí y a mi familia']),
-    field('birth', 'Fecha de nacimiento', 'date'), field('city', 'Ciudad')
+    field('birth', 'Fecha de nacimiento', 'date'),
+    field('city', 'Ciudad de residencia', 'text', { placeholder: 'Escribe la ciudad' })
   ];
-  const applicant = step('Datos básicos',
-    field('applicant', 'Nombres y apellidos o razón social'),
+  const vehicleApplicant = (heroTitle) => metaStep({
+    title: 'Datos básicos',
+    shortLabel: 'Datos básicos',
+    heroTitle,
+    heroSubtitle: 'Comienza tu cotización.',
+    sectionTitle: 'Comencemos con tus datos',
+    nextLabel: 'Continuar a Vehículo →'
+  },
     select('idType', 'Tipo de documento', ['Cédula de ciudadanía', 'Cédula de extranjería', 'NIT', 'Otro']),
-    field('document', 'Número de documento'), optional('birth', 'Fecha de nacimiento (persona natural)', 'date'),
-    field('city', 'Ciudad de circulación'), optional('address', 'Dirección de residencia o domicilio')
+    field('document', 'Número de documento', 'text', { placeholder: 'Número de documento' }),
+    field('applicant', 'Nombres y apellidos o razón social', 'text', { placeholder: 'Nombre completo', full: true }),
+    optional('birth', 'Fecha de nacimiento', 'date'),
+    field('city', 'Ciudad de circulación', 'text', { placeholder: 'Ej. Bogotá D.C.' }),
+    optional('address', 'Dirección de residencia', 'text', { placeholder: 'Escribe tu dirección', full: true })
   );
-  const individual = (label, details) => [
-    applicant,
-    step(label, field('plate', 'Placa', 'plate'), field('year', 'Modelo (año)', 'year'),
-      yesNo('lien', '¿Tiene prenda financiera?'), ...details),
-    contact
+  const vehicleContact = metaStep({
+    title: 'Contacto',
+    shortLabel: 'Contacto',
+    heroTitle: 'Ya casi está listo.',
+    heroSubtitle: 'Completa tus datos de contacto.',
+    sectionTitle: 'Contacto y documentos',
+    nextLabel: 'Revisar solicitud →',
+    docs: [
+      ['Documento de identidad', 'Ambas caras'],
+      ['Tarjeta de propiedad', 'Del vehículo'],
+      ['Cámara de comercio', 'Solo si es NIT']
+    ]
+  },
+    field('phone', 'Celular / WhatsApp', 'tel', { placeholder: 'Número de celular' }),
+    field('email', 'Correo electrónico', 'email', { placeholder: 'nombre@correo.com', optional: true }),
+    field('consent', 'Autorizo el tratamiento de mis datos personales para gestionar esta solicitud.', 'consent', { full: true })
+  );
+  const individual = (heroTitle, vehicleNoun, stepShort, details) => [
+    vehicleApplicant(heroTitle),
+    metaStep({
+      title: 'Información del vehículo',
+      shortLabel: stepShort,
+      heroTitle: 'Cada detalle cuenta.',
+      heroSubtitle: `Cuéntanos sobre ${vehicleNoun}.`,
+      sectionTitle: 'Información del vehículo',
+      nextLabel: 'Continuar a Contacto →'
+    },
+      field('plate', 'Placa del vehículo', 'plate', { placeholder: `Escribe la placa de ${vehicleNoun}`, full: true }),
+      field('year', 'Modelo (año)', 'year', { placeholder: 'Ej. 2022' }),
+      yesNo('lien', '¿Tiene prenda financiera?', { chips: true }),
+      ...details),
+    vehicleContact
   ];
   const vehicle = {
-    moto: ['Motos', 'Tu moto', []],
-    particular: ['Autos particulares', 'Tu vehículo', []],
-    taxi: ['Taxis', 'Tu taxi', [optional('company', 'Empresa afiliadora')]],
-    pesado: ['Vehículos de carga', 'Tu vehículo', [optional('cargoClass', 'Tipo de carga')]],
-    publico: ['Transporte público', 'Tu vehículo', [optional('company', 'Empresa afiliadora'), optional('capacity', 'Capacidad de pasajeros', 'number')]]
+    particular: {
+      title: 'Autos particulares',
+      badgeTop: 'AUTOS PARTICULARES',
+      badgeBottom: 'Uso particular',
+      img: 'assets/vehicles/particular.webp',
+      heroTitle: 'Tu auto. Tu tranquilidad.',
+      noun: 'tu vehículo',
+      stepShort: 'Vehículo',
+      details: []
+    },
+    moto: {
+      title: 'Motos',
+      badgeTop: 'MOTOS',
+      badgeBottom: 'Uso particular',
+      img: 'assets/vehicles/moto.webp',
+      heroTitle: 'Tu moto. Tu tranquilidad.',
+      noun: 'tu moto',
+      stepShort: 'Moto',
+      details: []
+    },
+    taxi: {
+      title: 'Taxis',
+      badgeTop: 'TAXIS',
+      badgeBottom: 'Servicio público',
+      img: 'assets/vehicles/taxi.webp',
+      heroTitle: 'Tu taxi. Tu tranquilidad.',
+      noun: 'tu taxi',
+      stepShort: 'Vehículo',
+      details: [optional('company', 'Empresa afiliadora', 'text', { placeholder: 'Nombre de la empresa', full: true })]
+    },
+    publico: {
+      title: 'Transporte público',
+      badgeTop: 'TRANSPORTE PÚBLICO',
+      badgeBottom: 'Servicio público',
+      img: 'assets/vehicles/publico.webp',
+      cover: true,
+      heroTitle: 'Tu transporte. Tu respaldo.',
+      noun: 'tu vehículo',
+      stepShort: 'Vehículo',
+      details: [
+        optional('company', 'Empresa afiliadora', 'text', { placeholder: 'Nombre de la empresa' }),
+        optional('capacity', 'Capacidad de pasajeros', 'number', { placeholder: 'Ej. 40' })
+      ]
+    },
+    pesado: {
+      title: 'Vehículos de carga',
+      badgeTop: 'VEHÍCULOS DE CARGA',
+      badgeBottom: 'Vehículo de carga',
+      img: 'assets/vehicles/pesado.webp',
+      heroTitle: 'Tu carga. Tu tranquilidad.',
+      noun: 'tu vehículo',
+      stepShort: 'Vehículo',
+      details: [optional('cargoClass', 'Tipo de carga', 'text', { placeholder: 'Ej. Carga seca, refrigerada', full: true })]
+    }
   };
-  const vehicleFlows = Object.fromEntries(Object.entries(vehicle).map(([key, [title, label, details]]) =>
-    [key, { title, steps: individual(label, details), documentHint: 'El asesor podrá solicitar el documento de identidad, la tarjeta de propiedad y, si aplica, la Cámara de Comercio.' }]
-  ));
+  const vehicleFlows = Object.fromEntries(Object.entries(vehicle).map(([key, cfg]) => [key, {
+    world: 'vehiculo',
+    bg: 'assets/city-master.webp?v=20261123',
+    title: cfg.title,
+    badgeTop: cfg.badgeTop,
+    badgeBottom: cfg.badgeBottom,
+    vehicleImg: cfg.img,
+    vehicleCover: Boolean(cfg.cover),
+    steps: individual(cfg.heroTitle, cfg.noun, cfg.stepShort, cfg.details),
+    documentHint: 'Podrás compartir el documento de identidad, la tarjeta de propiedad y, si aplica, la Cámara de Comercio con tu asesor por WhatsApp.'
+  }]));
   vehicleFlows.colectiva = {
+    world: 'vehiculo',
+    bg: 'assets/city-master.webp?v=20261123',
     title: 'Pólizas colectivas',
-    steps: [applicant, step('Vehículos', field('fleet', 'Vehículos de la solicitud', 'fleet')), contact],
-    documentHint: 'Ten a mano los documentos del solicitante y las tarjetas de propiedad de los vehículos. Puedes compartirlos con el asesor durante la conversación.'
+    badgeTop: 'PÓLIZAS COLECTIVAS',
+    badgeBottom: 'Flotas y colectivos',
+    vehicleImg: 'assets/vehicles/colectiva.webp',
+    vehicleCover: false,
+    steps: [
+      vehicleApplicant('Tu flota. Tu respaldo.'),
+      metaStep({
+        title: 'Vehículos',
+        shortLabel: 'Vehículos',
+        heroTitle: 'Cada detalle cuenta.',
+        heroSubtitle: 'Agrega los vehículos de tu solicitud.',
+        sectionTitle: 'Vehículos de la flota',
+        nextLabel: 'Continuar a Contacto →'
+      }, field('fleet', 'Vehículos de la solicitud', 'fleet', { full: true })),
+      vehicleContact
+    ],
+    documentHint: 'Ten a mano los documentos del solicitante y las tarjetas de propiedad de los vehículos para compartirlos con el asesor.'
   };
 
-  const work = (label, ...extra) => step('Datos de la obra',
-    field('workType', 'Tipo de obra'), field('city', 'Municipio'), field('location', 'Dirección o tramo'),
-    money('contractValue', label), field('start', 'Fecha de inicio', 'date'),
-    field('end', 'Fecha de terminación', 'date'), yesNo('started', '¿La obra ya empezó?'),
+  const work = (label, ...extra) => metaStep({ title: 'Datos de la obra', subtitle: 'Describe el alcance, ubicación y fechas del proyecto.' },
+    field('workType', 'Tipo de obra', 'text', { placeholder: 'Ej. Pavimentación vial, edificación' }),
+    field('city', 'Municipio', 'text', { placeholder: 'Ej. Medellín' }),
+    field('location', 'Dirección o tramo', 'text', { placeholder: 'Ubicación de la obra' }),
+    money('contractValue', label, { placeholder: 'Valor en pesos' }),
+    field('start', 'Fecha de inicio', 'date'),
+    field('end', 'Fecha de terminación', 'date'),
+    yesNo('started', '¿La obra ya empezó?'),
     field('percent', 'Avance actual (%)', 'number', { max: 100, when: ['started', 'Sí'] }),
     yesNo('neighbors', '¿Hay construcciones a menos de 20 m?'),
     yesNo('utilities', '¿Hay redes subterráneas en la zona?'),
     yesNo('traffic', '¿Trabajas con tráfico abierto?'), ...extra);
-  const civilWork = work('Valor del contrato (COP)', money('requiredRc', 'RC exigida en el contrato (COP)'), ...company.slice(0, 2), ...contact.fields.slice(0, 3));
+
+  const civilWork = work('Valor del contrato (COP)',
+    money('requiredRc', 'RC exigida en el contrato (COP)', { placeholder: 'Valor en pesos' }),
+    ...company.slice(0, 2), ...contact.fields.slice(0, 3));
+
   const civilCoverage = [
     'Predios, labores y operaciones', 'Contratistas y subcontratistas', 'Responsabilidad civil patronal',
     'Vehículos propios y no propios', 'Daños a propiedades vecinas', 'Redes subterráneas',
     'RC cruzada', 'Gastos médicos'
   ];
-  const constructionCoverage = choices => step('Coberturas y documentos',
+  const constructionCoverage = choices => metaStep({
+    title: 'Coberturas y documentos',
+    subtitle: 'Elige qué quieres cotizar y ten a mano los documentos de respaldo.',
+    documents: ['Contrato o pliego', 'Presupuesto y cronograma', 'Acta de vecindad', 'Cámara de Comercio', 'RUT']
+  },
     multi('coverage', 'Coberturas solicitadas', choices),
-    money('liability', 'Límite solicitado de responsabilidad civil (COP)', { optional: true }),
-    yesNo('claims', '¿Hubo reclamaciones de terceros en los últimos cinco años?'),
+    money('liability', 'Límite solicitado de responsabilidad civil (COP)', { optional: true, placeholder: 'Valor en pesos' }),
+    yesNo('claims', '¿Reclamos de terceros en los últimos 5 años?'),
     field('claimDetails', 'Describe las reclamaciones', 'textarea', { when: ['claims', 'Sí'] }),
-    field('accurate', 'Declaro que la información suministrada es veraz.', 'consent'), contact.fields[3]);
-  const cargo = step('Tu carga',
-    multi('goods', 'Tipo de mercancía', ['Carga general', 'Alimentos y perecederos', 'Refrigerados', 'Electrónicos', 'Electrodomésticos', 'Materiales de construcción', 'Graneles', 'Contenedores', 'Mercancías peligrosas', 'Maquinaria', 'Otra']),
-    select('route', 'Trayectos', ['Dentro de la ciudad', 'Entre ciudades', 'Importación', 'Exportación']),
-    money('maxValue', 'Valor máximo por envío (COP)'), field('shipments', 'Envíos aproximados al mes', 'number'),
-    money('annual', 'Valor movilizado o facturado al año (COP)'));
-  const security = step('Seguridad e historial',
-    multi('security', 'Medidas de seguridad', ['GPS satelital', 'Escolta', 'Localización de vehículos', 'Puestos de control', 'Estudio de conductores']),
-    yesNo('claims', '¿Has tenido pérdidas o robos en los últimos tres años?'),
+    field('accurate', 'Declaro que la información suministrada es veraz (art. 1058 del Código de Comercio).', 'consent'),
+    contact.fields[3]);
+
+  const cargo = metaStep({ title: 'Cuéntanos qué mueves', shortTitle: 'Tu carga' },
+    multi('goods', '¿Qué tipo de mercancía?', [
+      'Carga general', 'Alimentos y perecederos', 'Refrigerados', 'Electrónicos y celulares',
+      'Electrodomésticos', 'Materiales de construcción', 'Graneles', 'Contenedores',
+      'Mercancías peligrosas', 'Maquinaria', 'Café, licores o tabaco', 'Otra'
+    ], { chips: true, hint: 'Puedes marcar varias' }),
+    select('route', '¿Por dónde la mueves?', ['Dentro de la ciudad', 'Entre ciudades', 'Importación', 'Exportación'], { chips: true }),
+    money('maxValue', 'Valor máximo de la mercancía por envío (COP)', { placeholder: 'Escribe el valor en pesos' }),
+    field('shipments', 'Cantidad aproximada de envíos al mes', 'number', { placeholder: 'Escribe el número de envíos' }),
+    money('annual', 'Valor movilizado o facturado al año (COP)', { placeholder: 'Escribe el valor en pesos' }));
+
+  const security = metaStep({ title: 'Seguridad e historial', shortTitle: 'Seguridad' },
+    multi('security', 'Medidas de seguridad', [
+      'GPS satelital', 'Escolta', 'Localización de vehículos', 'Puestos de control', 'Estudio de conductores'
+    ], { chips: true, hint: 'Puedes marcar varias' }),
+    yesNo('claims', '¿Has tenido pérdidas o robos en los últimos tres años?', { chips: true }),
     field('claimDetails', 'Cuándo sucedió, qué pasó y cuánto se perdió', 'textarea', { when: ['claims', 'Sí'] }),
-    yesNo('existingPolicy', '¿Tienes póliza de transporte actualmente?'),
+    yesNo('existingPolicy', '¿Tienes póliza de transporte actualmente?', { chips: true }),
     field('insurer', 'Aseguradora actual', 'text', { when: ['existingPolicy', 'Sí'] }),
     field('expires', 'Vencimiento de tu póliza', 'date', { when: ['existingPolicy', 'Sí'] }));
-  const carrier = step('Tu empresa', ...company,
-    select('carrierScope', '¿Qué quieres asegurar?', ['Solo mi empresa', 'Mi empresa y mi flota']));
+
+  const carrier = metaStep({ title: 'Tu empresa', shortTitle: 'Tu empresa' },
+    ...company,
+    select('carrierScope', '¿Qué quieres asegurar?', ['Solo mi empresa', 'Mi empresa y mi flota'], { chips: true }));
+
   const fleet = {
-    ...step('Tu flota', field('fleetSize', 'Número de vehículos', 'number'),
-      field('oldest', 'Modelo más antiguo', 'year'),
-      select('ownership', '¿De quién son los vehículos?', ['Todos de la empresa', 'Propios y vinculados', 'Vinculados o de terceros']),
-      multi('fleetCoverage', '¿Qué quieres cubrir?', ['Daños a la carga', 'Daños a terceros', 'Accidentes del conductor'])),
+    ...metaStep({ title: 'Tu flota', shortTitle: 'Tu flota' },
+      field('fleetSize', 'Número de vehículos', 'number', { placeholder: 'Ej. 12' }),
+      field('oldest', 'Modelo más antiguo', 'year', { placeholder: 'Ej. 2018' }),
+      select('ownership', '¿De quién son los vehículos?', ['Todos de la empresa', 'Propios y vinculados', 'Vinculados o de terceros'], { chips: true }),
+      multi('fleetCoverage', '¿Qué quieres cubrir?', ['Daños a la carga', 'Daños a terceros', 'Accidentes del conductor'], { chips: true })),
     when: ['carrierScope', 'Mi empresa y mi flota']
   };
+
+  const transportCompany = metaStep({ title: 'Tu empresa', shortTitle: 'Tu empresa' }, ...company);
+  const transportContact = metaStep({ title: 'Tus datos', shortTitle: 'Tus datos' }, ...contact.fields);
 
   window.SKY_QUOTE_FLOWS = {
     ...vehicleFlows,
     'vida-salud': {
+      world: 'vida-salud',
+      bg: 'assets/worlds/vida-salud.webp',
       title: 'Vida y Salud',
+      heroKicker: 'PASO 1 DE 3 · ELIGE TU SEGURO',
+      heroTitle: '¿Qué seguro quieres cotizar?',
+      heroSub: 'Elige una opción para abrir su formulario.',
       countChoice: true,
       choices: [
         choice('Seguro de vida', 'Apoyo económico para tus beneficiarios.', [
-          step('Cotiza tu seguro de vida', ...person, field('occupation', 'Ocupación u oficio'),
-            money('amount', 'Valor a asegurar (COP)', { optional: true }),
-            multi('advice', 'Asesoría', ['Necesito ayuda para elegir el monto']), ...contact.fields)
-        ]),
-        choice('Seguro de salud', 'Opciones de atención y gastos médicos.', [
-          step('Cotiza tu seguro de salud', ...person,
+          metaStep({ title: 'Cotiza tu seguro de vida', subtitle: 'Solicitud de cotización', icon: 'heart' },
+            ...person,
+            field('occupation', 'Ocupación u oficio actual', 'text', { placeholder: 'Ej. Docente' }),
+            money('amount', '¿Cuánto deseas asegurar?', { optional: true, placeholder: 'Escribe el valor en pesos' }),
+            field('advice', 'Necesito asesoría para elegir el monto', 'toggle', { optional: true }),
+            ...contact.fields)
+        ], { cta: 'Cotizar vida →', icon: 'heart', placement: 'left' }),
+        choice('Seguro de salud', 'Planes para cubrir gastos médicos.', [
+          metaStep({ title: 'Cotiza tu seguro de salud', subtitle: 'Completa los datos de la persona que quieres asegurar.', icon: 'plus' },
+            ...person,
             select('care', 'Tipo de atención', ['Consultas y exámenes', 'Hospitalización', 'Protección integral']),
-            optional('affiliation', 'Afiliación a salud'),
-            field('family', 'Personas adicionales', 'family', { when: ['person', 'A mí y a mi familia'], optional: true }), ...contact.fields)
-        ]),
-        choice('Accidentes personales', 'Apoyo económico por accidentes cubiertos.', [
-          step('Cotiza accidentes personales', ...person, field('occupation', 'Ocupación u oficio'), ...contact.fields)
-        ])
+            optional('affiliation', 'Afiliación a salud', 'text', { placeholder: 'Ej. Régimen contributivo / EPS' }),
+            field('family', 'Personas adicionales', 'family', { when: ['person', 'A mí y a mi familia'], optional: true }),
+            ...contact.fields)
+        ], { cta: 'Cotizar salud →', icon: 'plus', placement: 'right' }),
+        choice('Accidentes personales', 'Apoyo económico si sufres un accidente cubierto.', [
+          metaStep({ title: 'Cotiza accidentes personales', subtitle: 'Solicitud de cotización', icon: 'bolt' },
+            ...person,
+            field('occupation', 'Ocupación u oficio actual', 'text', { placeholder: 'Ej. Independiente' }),
+            ...contact.fields)
+        ], { cta: 'Cotizar accidentes →', icon: 'bolt', placement: 'bottom' })
       ]
     },
     pymes: {
+      world: 'pymes',
+      bg: 'assets/worlds/pymes.webp',
+      sidebarKicker: 'MUNDO SKY / PYMES',
       title: 'Pymes y Comercio',
       steps: [
-        step('Datos del solicitante', ...company, ...contact.fields.slice(0, 3)),
-        step('Tu negocio y tu local', field('activity', 'Actividad del negocio'),
-          field('ciiu', 'Código CIIU', 'ciiu'), field('address', 'Dirección del local'),
-          select('ownership', 'El local es', ['Propio', 'Arrendado']), yesNo('horizontal', '¿Está en propiedad horizontal?'),
-          optional('material', 'Material de construcción'), optional('buildingYear', 'Año aproximado', 'year'),
-          optional('floors', 'Pisos del edificio', 'number'), optional('employees', 'Empleados', 'number'),
+        metaStep({
+          title: 'Datos del solicitante',
+          subtitle: '¿Con quién hablamos?',
+          heading: 'Datos de contacto',
+          tipTitle: 'Ten tu documento a mano',
+          tipText: 'Puede ser NIT, CC o CE.'
+        },
+          field('company', 'Nombre o razón social', 'text', { placeholder: 'Ej. Comercial La Esquina' }),
+          select('idType', 'Tipo de documento', ['NIT', 'Cédula de ciudadanía', 'Cédula de extranjería']),
+          field('nit', 'Número de documento', 'text', { placeholder: 'Escribe el número' }),
+          field('name', 'Persona de contacto', 'text', { placeholder: 'Nombres y apellidos' }),
+          field('email', 'Correo electrónico', 'email', { placeholder: 'Ej. contacto@negocio.com' }),
+          field('phone', 'Celular', 'tel', { placeholder: 'Ej. 300 000 0000' })),
+        metaStep({
+          title: 'Tu negocio y tu local',
+          subtitle: 'Cuéntanos sobre tu establecimiento.',
+          heading: 'Información del negocio',
+          tipTitle: 'Código CIIU',
+          tipText: 'Lo encuentras en el RUT de tu negocio.'
+        },
+          field('activity', 'Actividad del negocio', 'text', { placeholder: 'Ej. Supermercado, ferretería' }),
+          field('ciiu', 'Código CIIU', 'ciiu', { placeholder: '4 dígitos' }),
+          field('city', 'Ciudad o municipio', 'text', { placeholder: 'Ej. Bogotá D.C.' }),
+          field('address', 'Dirección del local', 'text', { placeholder: 'Dirección comercial' }),
+          select('ownership', 'El local es', ['Propio', 'Arrendado']),
+          yesNo('horizontal', '¿Está en propiedad horizontal?'),
+          optional('material', 'Material de construcción', 'text', { placeholder: 'Concreto, ladrillo...' }),
+          optional('buildingYear', 'Año aproximado', 'year'),
+          optional('floors', 'Pisos del edificio', 'number'),
+          optional('employees', 'Empleados', 'number'),
           money('sales', 'Ventas anuales aproximadas (COP)', { optional: true })),
-        step('Bienes y valores',
-          ...['Edificio o local', 'Mejoras locativas', 'Muebles y enseres', 'Equipos eléctricos y electrónicos', 'Maquinaria', 'Inventario', 'Mercancía refrigerada', 'Efectivo']
-            .map((label, index) => money('asset' + index, label + ' (COP)', { optional: true }))),
-        step('Coberturas de interés', multi('coverage', 'Selecciona lo que deseas consultar', [
-          'Incendio y daños', 'Terremoto', 'Asonada, motín y huelga', 'Hurto con violencia', 'Hurto sin violencia',
-          'Daños electrónicos', 'Daño de maquinaria', 'Mercancía refrigerada', 'Dinero', 'Robo a clientes',
-          'Fraude de empleados', 'Lucro cesante', 'Responsabilidad civil', 'Transporte de mercancías',
-          'Transporte de dinero', 'Asistencia para el negocio'
-        ]), money('limit', 'Límite de responsabilidad civil (COP)', { optional: true }),
+        metaStep({
+          title: 'Bienes y valores',
+          subtitle: '¿Qué quieres asegurar?',
+          heading: 'Declara el valor de tus bienes',
+          tipTitle: 'Valores en pesos',
+          tipText: 'Completa solo lo que cotizas.',
+          sumMoney: true
+        },
+          ...['Edificio o local (si es propio)', 'Mejoras locativas', 'Muebles y enseres', 'Equipo eléctrico y electrónico', 'Maquinaria y equipo', 'Mercancías e inventario', 'Mercancía refrigerada', 'Dinero en efectivo en el local']
+            .map((label, index) => money('asset' + index, label, { optional: true }))),
+        metaStep({
+          title: 'Coberturas de interés',
+          subtitle: 'Personaliza tu protección.',
+          heading: 'Selecciona las coberturas',
+          tipTitle: 'A tu medida',
+          tipText: 'Marca todas las coberturas que necesites consultar.'
+        },
+          multi('coverage', 'Selecciona lo que deseas consultar', [
+            'Incendio y daños', 'Terremoto', 'Asonada, motín y huelga', 'Hurto con violencia', 'Hurto sin violencia',
+            'Daños electrónicos', 'Daño de maquinaria', 'Mercancía refrigerada', 'Dinero', 'Robo a clientes',
+            'Fraude de empleados', 'Lucro cesante', 'Responsabilidad civil', 'Transporte de mercancías',
+            'Transporte de dinero', 'Asistencia para el negocio'
+          ], { chips: true }),
+          money('limit', 'Límite de responsabilidad civil (COP)', { optional: true }),
           optional('months', 'Meses de lucro cesante', 'number')),
-        step('Seguridad e historial',
-          multi('protection', 'Protección del local', ['Alarma', 'Cámaras', 'Vigilancia privada', 'Rejas o cortinas', 'Extintores', 'Caja fuerte']),
+        metaStep({
+          title: 'Seguridad e historial',
+          subtitle: 'Últimos detalles antes de revisar.',
+          heading: 'Medidas de seguridad',
+          tipTitle: 'Casi terminamos',
+          tipText: 'En el siguiente paso podrás revisar y enviar tu solicitud.'
+        },
+          multi('protection', 'Protección del local', ['Alarma', 'Cámaras', 'Vigilancia privada', 'Rejas o cortinas', 'Extintores', 'Caja fuerte'], { chips: true }),
           yesNo('closed', '¿El local queda cerrado más de 15 días seguidos?'),
           yesNo('claims', '¿Has tenido pérdidas o reclamos en los últimos tres años?'),
           field('claimDetails', 'Detalle y valor aproximado', 'textarea', { when: ['claims', 'Sí'] }),
-          optional('comments', 'Comentarios para el asesor', 'textarea'), contact.fields[3])
+          optional('comments', 'Comentarios para el asesor', 'textarea'),
+          contact.fields[3])
       ]
     },
     construccion: {
-      title: 'Obras civiles y Construcción',
+      world: 'construccion',
+      bg: 'assets/worlds/construccion.webp',
+      title: 'Obras Civiles y Construcción',
+      heroKicker: 'OBRAS CIVILES',
+      heroTitle: 'Elige la póliza',
+      heroAccent: 'para tu obra',
+      heroSub: 'Selecciona una opción para ver sus detalles.',
+      legalNote: 'Sky Insurance es intermediario de seguros. Las pólizas las expide la aseguradora elegida.',
       choices: [
-        choice('RC para contratos estatales', 'Responsabilidad civil en contratos con entidades estatales.', [
-          step('Póliza y contrato', field('contractor', 'Entidad contratante'), field('secop', 'Número de proceso SECOP')),
-          civilWork, constructionCoverage(civilCoverage)]),
-        choice('RC para contratos privados', 'Responsabilidad civil para contratos entre privados.', [
-          step('Póliza y contrato', field('contractor', 'Contratante'), yesNo('additional', '¿El contratante debe figurar como asegurado adicional?')),
-          civilWork, constructionCoverage(civilCoverage)]),
-        choice('Todo riesgo construcción', 'Protección para una obra civil en ejecución.', [
-          step('Datos del proyecto', field('project', 'Nombre del proyecto'), field('contractor', 'Quién contrata la obra'),
-            field('builder', 'Quién ejecuta la obra'), field('nit', 'NIT del solicitante'), ...contact.fields.slice(0, 3)),
-          work('Valor total de la obra (COP)'), constructionCoverage(['Daños materiales a la obra', 'Responsabilidad civil frente a terceros'])]),
-        choice('RC anual para constructoras', 'Una solicitud para la operación anual de la constructora.', [
-          step('Datos de la constructora', ...company.slice(0, 2), ...contact.fields.slice(0, 3)),
-          step('Operación anual', field('activity', 'Actividades que realiza'), field('cities', 'Ciudades donde opera'),
-            field('projects', 'Número aproximado de obras activas', 'number'), field('start', 'Inicio solicitado', 'date'),
-            money('annual', 'Ingresos anuales (COP)', { optional: true }), yesNo('subcontractors', '¿Utiliza subcontratistas?')),
-          constructionCoverage(civilCoverage.slice(0, 3))])
+        choice('RC para contratos estatales', 'Licitaciones y procesos SECOP.', [
+          metaStep({
+            title: 'Póliza y contrato',
+            subtitle: 'Confirma la póliza y completa los datos del contrato.',
+            infoBanner: 'Puedes consultar el número de proceso en el pliego o en la ficha del proceso SECOP.'
+          },
+            field('contractor', 'Entidad contratante', 'text', { placeholder: 'Ej. Secretaría de Infraestructura' }),
+            field('secop', 'Número de proceso SECOP', 'text', { placeholder: 'Escribe el número del proceso' })),
+          civilWork,
+          constructionCoverage(civilCoverage)
+        ], { kicker: 'CONTRATO ESTATAL', tone: 'blue', icon: 'landmark' }),
+        choice('RC para contratos privados', 'Empresas o propietarios privados.', [
+          metaStep({
+            title: 'Póliza y contrato',
+            subtitle: 'Completa los datos básicos del contrato privado.'
+          },
+            field('contractor', 'Contratante', 'text', { placeholder: 'Empresa o propietario contratante' }),
+            yesNo('additional', '¿El contratante debe figurar como asegurado adicional?')),
+          civilWork,
+          constructionCoverage(civilCoverage)
+        ], { kicker: 'CONTRATO PRIVADO', tone: 'indigo', icon: 'doc' }),
+        choice('Todo Riesgo Construcción', 'La obra y daños a terceros.', [
+          metaStep({
+            title: 'Datos del proyecto',
+            subtitle: 'Identifica el proyecto y el solicitante de la póliza.'
+          },
+            field('project', 'Nombre del proyecto', 'text', { placeholder: 'Nombre de la obra' }),
+            field('contractor', 'Quién contrata la obra', 'text', { placeholder: 'Entidad o contratante' }),
+            field('builder', 'Quién ejecuta la obra', 'text', { placeholder: 'Constructora o contratista' }),
+            field('nit', 'NIT del solicitante', 'text', { placeholder: 'Número de NIT' }),
+            ...contact.fields.slice(0, 3)),
+          work('Valor total de la obra (COP)'),
+          constructionCoverage(['Daños materiales a la obra', 'Responsabilidad civil frente a terceros'])
+        ], { kicker: 'PROYECTO DE OBRA', tone: 'amber', icon: 'crane' }),
+        choice('RC general anual para constructoras', 'La operación de tu constructora.', [
+          metaStep({
+            title: 'Datos de la constructora',
+            subtitle: 'Información general de tu empresa constructora.'
+          }, ...company.slice(0, 2), ...contact.fields.slice(0, 3)),
+          metaStep({
+            title: 'Operación anual',
+            subtitle: 'Cuéntanos el alcance anual de tus proyectos.'
+          },
+            field('activity', 'Actividades que realiza', 'text', { placeholder: 'Tipo de obras que ejecuta' }),
+            field('cities', 'Ciudades donde opera', 'text', { placeholder: 'Principales ciudades' }),
+            field('projects', 'Número aproximado de obras activas', 'number'),
+            field('start', 'Inicio solicitado', 'date'),
+            money('annual', 'Ingresos anuales (COP)', { optional: true }),
+            yesNo('subcontractors', '¿Utiliza subcontratistas?')),
+          constructionCoverage(civilCoverage.slice(0, 3))
+        ], { kicker: 'OPERACIÓN ANUAL', tone: 'green', icon: 'calendar' })
       ],
       documentHint: 'Puedes compartir con el asesor el contrato o pliego, presupuesto, cronograma, acta de vecindad, Cámara de Comercio y RUT, según corresponda.'
     },
     transporte: {
+      world: 'transporte',
+      bg: 'assets/worlds/transporte.webp',
+      headerKicker: 'LOGÍSTICA / MERCANCÍAS EN TRÁNSITO',
+      chooserHeading: '¿Qué hace tu empresa?',
       title: 'Logística y Transporte',
       choices: [
-        choice('Transportadora de carga', 'Movilizas mercancía de tus clientes.', [carrier, cargo, fleet, security, contact]),
-        choice('Generador de carga', 'La mercancía es tuya y contratas el transporte.', [step('Tu empresa', ...company), cargo, security, contact]),
-        choice('Operador logístico o agente de carga', 'Coordinas envíos de terceros.', [step('Tu empresa', ...company), cargo, security, contact]),
+        choice('Transportadora de carga', 'Movemos mercancía de nuestros clientes. Tenemos habilitación del MinTransporte.', [carrier, cargo, fleet, security, transportContact]),
+        choice('Generador de carga', 'La mercancía es nuestra y contratamos a quien la transporte.', [transportCompany, cargo, security, transportContact]),
+        choice('Operador logístico o agente de carga', 'Coordinamos envíos de terceros, nacionales o de comercio exterior.', [transportCompany, cargo, security, transportContact]),
         choice('Un envío puntual', 'Una mercancía en una ruta y fecha específicas.', [
-          step('Carga y operación', field('goods', '¿Qué mercancía vas a enviar?'), money('value', 'Valor total de la mercancía (COP)'),
-            field('origin', 'Origen: ciudad y país'), field('destination', 'Destino: ciudad y país'),
+          metaStep({ title: 'Carga y operación', shortTitle: 'Tu carga' },
+            field('goods', '¿Qué mercancía vas a enviar?', 'text', { placeholder: 'Describe la mercancía' }),
+            money('value', 'Valor total de la mercancía (COP)'),
+            field('origin', 'Origen: ciudad y país', 'text', { placeholder: 'Ej. Buenaventura, Colombia' }),
+            field('destination', 'Destino: ciudad y país', 'text', { placeholder: 'Ej. Bogotá, Colombia' }),
             field('departure', 'Fecha prevista de salida', 'date'),
-            select('mode', 'Medio de transporte', ['Terrestre', 'Marítimo', 'Aéreo', 'Mixto']),
-            optional('packaging', 'Empaque, peso y bultos'), optional('carrier', 'Transportador')),
-          contact
+            select('mode', 'Medio de transporte', ['Terrestre', 'Marítimo', 'Aéreo', 'Mixto'], { chips: true }),
+            optional('packaging', 'Empaque, peso y bultos'),
+            optional('carrier', 'Transportador')),
+          transportContact
         ])
       ],
       documentHint: 'El asesor te orientará para compartir los soportes de la empresa, la carga o la flota según tu solicitud.'
