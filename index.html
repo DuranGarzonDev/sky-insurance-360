@@ -4,13 +4,38 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#061b39">
-  <title>Mundo Sky Insurance 360°</title>
+  <meta name="description" content="Explora Mundo Sky Insurance 360°, conoce las opciones de seguro para vivienda, muebles, autos, motos, vida, pymes, construcción y empresas, y prepara tu solicitud de cotización.">
+  <meta property="og:title" content="Mundo Sky Insurance 360° · Seguros de Hogar, Vehículos, Motos y Empresas">
+  <meta property="og:description" content="Conoce coberturas y cotiza seguros de hogar, muebles, autos, motos, vida y salud, pymes, construcción, transporte y responsabilidad civil con Sky Insurance.">
+  <meta property="og:type" content="website">
+  <title>Mundo Sky Insurance 360° · Seguros de Hogar, Vehículos, Motos y Empresas</title>
   <link rel="icon" href="assets/sky-logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261128">
-  <link rel="stylesheet" href="quote-wizard.css?v=20261128">
-  <script src="quote-flows.js?v=20261128" defer></script>
-  <script src="quote-wizard.js?v=20261128" defer></script>
-  <script src="app.js?v=20261128" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261229d">
+  <link rel="stylesheet" href="quote-wizard.css?v=20261229d">
+  <script src="quote-flows.js?v=20261229d" defer></script>
+  <script src="quote-wizard.js?v=20261229d" defer></script>
+  <script src="app.js?v=20261229d" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "InsuranceAgency",
+    "name": "Sky Insurance",
+    "description": "Agencia de seguros en Colombia con asesoría y cotización para hogar, muebles, vehículos, motos, vida y salud, pymes, construcción, transporte y responsabilidad civil.",
+    "areaServed": "CO",
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Pólizas de seguros Sky Insurance",
+      "itemListElement": [
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Seguro de Hogar (Vivienda y Muebles)", "description": "Protege la construcción de tu casa o apartamento, tus muebles, electrodomésticos y bienes especiales."}},
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Seguro de Vehículos y Autos Particulares", "description": "Cobertura para autos particulares, taxis, transporte público, vehículos de carga y pólizas colectivas."}},
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Seguro de Motos", "description": "Protección para motocicletas frente a daños, hurto y responsabilidad civil."}},
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Seguro Empresarial y Pymes", "description": "Protección integral para locales, activos, inventario y operación de empresas y pymes."}},
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Seguro de Vida y Salud", "description": "Respaldo familiar, hospitalización y acompañamiento médico."}},
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Seguro de Construcción, Transporte y Responsabilidad Civil", "description": "Coberturas para obras civiles, mercancías en tránsito y responsabilidad frente a terceros."}}
+      ]
+    }
+  }
+  </script>
 </head>
 <body class="is-loading">
   <svg class="svg-sprite" aria-hidden="true" focusable="false">
@@ -33,6 +58,21 @@
       <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
       <symbol id="i-move" viewBox="0 0 24 24"><path d="m8 6 4-4 4 4M12 2v20M8 18l4 4 4-4M6 8l-4 4 4 4M2 12h20M18 8l4 4-4 4"/></symbol>
       <symbol id="i-pointer" viewBox="0 0 24 24"><path d="m4 4 7.5 17 2.1-7.4L21 11.5z"/></symbol>
+      <symbol id="i-flame-house" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M12 18a3 3 0 0 0 3-3c0-1.6-1.4-2.8-2.2-4-.5 1.1-1.6 1.5-2.1 2.4-.5.8-.7 1.3-.7 1.6a3 3 0 0 0 2 3Z"/></symbol>
+      <symbol id="i-quake-house" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V19h14V9.5"/><path d="M4 16h4l2-3 2 5 2-4 1.5 2H20"/></symbol>
+      <symbol id="i-window-crack" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="m7 4 5 7-2.5 3.5L15 21"/><path d="m12 11 4.5-2.5"/></symbol>
+      <symbol id="i-droplet" viewBox="0 0 24 24"><path d="M12 2.8S6 10.2 6 14.5a6 6 0 0 0 12 0C18 10.2 12 2.8 12 2.8Z"/><path d="M9.5 15.5a2.6 2.6 0 0 0 2.5 2"/></symbol>
+      <symbol id="i-wind" viewBox="0 0 24 24"><path d="M6.5 10a3.5 3.5 0 0 1 6.7-1.4A3 3 0 1 1 17 13H6a3 3 0 0 1 .5-3Z"/><path d="M4 16h11a2 2 0 1 1-1.5 3.3"/><path d="M7 19.5h4.5"/></symbol>
+      <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 18v-8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v8"/><path d="M3 15h18M3 18h18M7 11h3v2H7zM14 11h3v2h-3z"/></symbol>
+      <symbol id="i-burglar" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4"/><path d="M8.3 8h7.4"/><path d="M5 20a7 7 0 0 1 14 0"/><path d="m9.5 14 2.5 2.5 2.5-2.5"/></symbol>
+      <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M7 8h10v3a5 5 0 0 1-10 0V8Z"/><path d="M12 16v5"/></symbol>
+      <symbol id="i-suitcase" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M9 7v13M15 7v13"/></symbol>
+      <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.8-5.2"/></symbol>
+      <symbol id="i-mail-house" viewBox="0 0 24 24"><path d="M3 10.5 12 4l9 6.5"/><rect x="4" y="10" width="16" height="10" rx="2"/><path d="m4 11 8 5 8-5"/></symbol>
+      <symbol id="i-compare-docs" viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="11" rx="1.5"/><rect x="13" y="4" width="8" height="11" rx="1.5"/><path d="M5.5 8h3M5.5 11h3M15.5 8h3M15.5 11h3M9 19l3-3 3 3M12 16v5"/></symbol>
+      <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-2h6l2 2h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="14" r="3.5"/></symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V5m0 0-4 4m4-4 4 4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+      <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.6-1.2A9 9 0 1 0 12 3Z"/><path d="M9.5 9.2c.3-.5.6-.5.9-.5h.7c.2 0 .4.1.5.4l.7 1.7c.1.2.1.4 0 .6l-.5.7c-.1.1-.1.3 0 .5.4.8 1.2 1.6 2 2 .2.1.4.1.5 0l.7-.6c.2-.1.4-.1.6 0l1.6.8c.2.1.3.3.3.5v.6c0 .5-.4 1-.9 1.2-.8.3-2 .2-3.4-.5-1.5-.7-2.9-2.1-3.6-3.6-.7-1.4-.8-2.6-.5-3.4.1-.3.2-.5.4-.6Z"/></symbol>
     </defs>
   </svg>
   <div class="loading-screen" id="loading-screen" role="status" aria-live="polite">
@@ -45,22 +85,21 @@
   </div>
 
   <section class="intro-film" id="intro-film" aria-label="Presentación del Mundo Sky" hidden>
-    <video id="intro-video" preload="auto" muted playsinline aria-label="La ciudad Sky toma forma">
-      <source src="assets/intro-city.mp4" type="video/mp4">
-    </video>
+    <video id="intro-video" src="assets/intro-city.mp4?v=20261229b" preload="auto" playsinline aria-label="La ciudad Sky toma forma"></video>
     <div class="film-vignette" aria-hidden="true"></div>
+    <button class="intro-sound-btn" id="intro-sound-btn" type="button" aria-pressed="false" hidden><svg class="ui-icon" aria-hidden="true"><use href="#i-volume"/></svg><span>Activar sonido</span></button>
     <button class="skip-film" id="skip-film" type="button">Saltar introducción <span aria-hidden="true">→</span></button>
     <button class="play-film" id="play-film" type="button" hidden>Iniciar experiencia <span aria-hidden="true">▶</span></button>
   </section>
 
   <header class="world-header" id="world-header" inert>
-    <a class="brand" href="#inicio" id="home-link" aria-label="Sky Insurance, volver a la ciudad"><img src="assets/sky-logo.svg" alt="Sky Insurance"></a>
-    <div class="world-title"><strong>PROTEGEMOS LO QUE MÁS IMPORTA</strong><span>Explora y encuentra la protección que necesitas.</span></div>
     <div class="header-actions">
       <button type="button" id="open-guide" aria-label="Cómo explorar"><svg class="ui-icon" aria-hidden="true"><use href="#i-info"/></svg></button>
       <button type="button" class="is-muted" id="sound-toggle" aria-label="Activar sonidos" aria-pressed="false"><svg class="ui-icon" aria-hidden="true"><use href="#i-volume"/></svg></button>
-      <button type="button" id="menu-toggle" aria-label="Abrir menú de mundos" aria-expanded="false"><svg class="ui-icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+      <button type="button" id="menu-toggle" aria-controls="world-menu" aria-label="Abrir menú de mundos" aria-expanded="false"><svg class="ui-icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
+    <div class="world-title"><svg class="ui-icon world-title-icon" aria-hidden="true"><use href="#i-shield"/></svg><div><strong>PROTEGEMOS LO QUE MÁS IMPORTA</strong><span>Explora y encuentra la protección que necesitas.</span></div></div>
+    <a class="brand" href="#inicio" id="home-link" aria-label="Sky Insurance, volver a la ciudad"><img src="assets/sky-logo.svg" alt="Sky Insurance"></a>
   </header>
 
   <main id="app-main" inert>
@@ -120,8 +159,8 @@
         </div>
       </div>
 
-      <aside class="world-menu glass-panel" id="world-menu" aria-label="Explora nuestros mundos">
-        <div class="menu-heading"><span>Explora nuestros mundos</span><button type="button" id="close-world-menu" aria-label="Cerrar menú">×</button></div>
+      <aside class="world-menu glass-panel" id="world-menu" aria-label="Pólizas de seguros">
+        <div class="menu-heading"><span>Pólizas de seguros</span><button type="button" id="close-world-menu" aria-label="Cerrar menú">×</button></div>
         <div class="world-menu-list">
           <button type="button" data-zone="empresa"><span><svg class="ui-icon"><use href="#i-building"/></svg></span> Empresarial</button>
           <button type="button" data-zone="hogar"><span><svg class="ui-icon"><use href="#i-house"/></svg></span> Hogar</button>
@@ -131,6 +170,7 @@
           <button type="button" data-zone="responsabilidad"><span><svg class="ui-icon"><use href="#i-shield"/></svg></span> Responsabilidad civil</button>
           <button type="button" data-zone="vida"><span><svg class="ui-icon"><use href="#i-heart"/></svg></span> Vida y Salud</button>
           <button type="button" data-zone="pymes"><span><svg class="ui-icon"><use href="#i-building"/></svg></span> Pymes</button>
+          <button type="button" class="world-menu-catalog-btn" id="open-catalog-menu"><span><svg class="ui-icon"><use href="#i-compare-docs"/></svg></span> Catálogo en texto</button>
         </div>
       </aside>
 
@@ -141,64 +181,50 @@
       </aside>
 
       <div class="scene-actions" aria-label="Controles de la panorámica"><button type="button" id="zoom-out" aria-label="Alejar">−</button><button type="button" id="zoom-reset" aria-label="Centrar panorámica"><svg class="ui-icon"><use href="#i-target"/></svg></button><button type="button" id="zoom-in" aria-label="Acercar">+</button></div>
-      <div class="discovery-cue" id="discovery-cue" aria-hidden="true"><span class="drag-hand">↔</span><strong>Arrastra para explorar</strong></div>
+      <div class="discovery-cue" id="discovery-cue" aria-hidden="true"><span class="drag-hand">↔</span><strong>Elige un punto azul para cotizar</strong></div>
     </section>
 
     <section class="view view-company" id="company-view" aria-label="Recorrido Empresarial" hidden>
-      <div class="viewport company-viewport" id="company-viewport" role="region" tabindex="0" aria-label="Recepción Sky; arrastra para explorar">
-        <div class="company-stage" id="company-stage">
-          <div class="company-frame" data-frame="0"><img src="assets/city-master.webp?v=20261123" alt=""></div>
-          <div class="company-frame" data-frame="1"><img data-src="assets/company/approach.webp" alt=""></div>
-          <div class="company-frame" data-frame="2"><img data-src="assets/company/crosswalk.webp" alt=""></div>
-          <div class="company-frame" data-frame="3"><img data-src="assets/company/front.webp" alt=""></div>
-          <div class="company-frame" data-frame="4"><img data-src="assets/company/entrance.webp" alt=""></div>
-          <div class="company-frame" data-frame="5"><img data-src="assets/company/lobby.webp" alt=""></div>
-          <div class="company-frame" data-frame="6"><img data-src="assets/company/selection.webp" alt=""></div>
-          <div class="company-frame" data-frame="7">
-            <img data-src="assets/company/services.webp" alt="">
-          </div>
-        </div>
-      </div>
-      <div class="cinema-vignette" aria-hidden="true"></div><div class="cinema-speed" aria-hidden="true"></div>
-      <div class="journey-progress" aria-hidden="true"><span id="journey-progress-bar"></span></div>
       <button class="route-back" id="company-back" type="button">← Volver a la ciudad</button>
-      <video class="company-film" id="company-film" muted playsinline preload="none" hidden aria-label="Recorrido de Sky Insurance"></video>
-      <button class="skip-film company-skip" id="company-skip" type="button" hidden>Saltar transición →</button>
+      <div class="company-return-hint" id="company-return-hint" aria-hidden="true">También puedes bajar con la rueda o pellizcar para volver</div>
       <section class="company-hub" id="company-arrival" hidden>
-        <div class="company-hub-card company-hub-screen" id="company-allies">
-          <img class="company-screen-logo" src="assets/sky-logo.svg" alt="Sky Insurance">
-          <h2>Elige con cuál aseguradora deseas cotizar</h2>
-          <p class="company-screen-sub">Selecciona uno de nuestros aliados</p>
-          <div class="company-allies">
-            <button type="button" data-insurer="Seguros del Estado"><img src="assets/company/estado.webp" alt="Seguros del Estado"><span class="company-select-pill">Seleccionar</span></button>
-            <button type="button" data-insurer="Seguros Mundial"><img src="assets/company/mundial.webp" alt="Seguros Mundial"><span class="company-select-pill">Seleccionar</span></button>
-            <button type="button" data-insurer="HDI Seguros"><img src="assets/company/hdi.webp" alt="HDI Seguros"><span class="company-select-pill">Seleccionar</span></button>
+        <div class="company-scene">
+          <img class="company-room" data-src="assets/company/allies.webp?v=20261215" alt="">
+          <button class="company-logo-exit" type="button" aria-label="Sky Insurance, volver a la ciudad"></button>
+          <div class="company-hub-screen" id="company-allies">
+            <button class="company-screen-logo" type="button" aria-label="Sky Insurance, volver a la ciudad"><img src="assets/company/sky-screen.webp" alt=""></button>
+            <h2>Elige con cuál aseguradora deseas cotizar</h2>
+            <p class="company-screen-sub">Selecciona uno de nuestros aliados.</p>
+            <div class="company-allies">
+              <button type="button" data-insurer="Seguros del Estado"><img src="assets/company/estado.svg" alt="Seguros del Estado"><span class="company-select-pill">Seleccionar ›</span></button>
+              <button type="button" data-insurer="Seguros Mundial"><img src="assets/company/mundial.svg" alt="Seguros Mundial"><span class="company-select-pill">Seleccionar ›</span></button>
+              <button type="button" data-insurer="HDI Seguros"><img src="assets/company/hdi.svg" alt="HDI Seguros"><span class="company-select-pill">Seleccionar ›</span></button>
+            </div>
+            <button class="company-neutral" type="button" data-insurer="">Continuar sin preferencia →</button>
           </div>
-          <button class="company-neutral" type="button" data-insurer="">Continuar sin preferencia →</button>
-        </div>
-        <div class="company-hub-card company-hub-screen" id="company-services" hidden>
-          <div class="company-selected-bar">
-            <span>Aseguradora seleccionada</span>
-            <strong id="company-selected">Sin preferencia</strong>
-            <button class="company-neutral company-change-btn" type="button" id="change-insurer">Cambiar</button>
-          </div>
-          <h2>¿En qué podemos ayudarte?</h2>
-          <p class="company-screen-sub">Elige el servicio que necesitas</p>
-          <div class="company-services">
-            <button type="button" data-route="vehiculos"><svg class="ui-icon" aria-hidden="true"><use href="#i-car"/></svg><strong>Autos</strong><small>Protege tu vehículo con la mejor cobertura</small><span class="company-select-pill">Ver opciones</span></button>
-            <button type="button" data-route="hogar"><svg class="ui-icon" aria-hidden="true"><use href="#i-house"/></svg><strong>Hogar</strong><small>Seguridad para tu hogar y bienes</small><span class="company-select-pill">Ver opciones</span></button>
-            <button type="button" data-product="vida-salud"><svg class="ui-icon" aria-hidden="true"><use href="#i-heart"/></svg><strong>Vida y Salud</strong><small>Cuida lo que más te importa</small><span class="company-select-pill">Ver opciones</span></button>
-            <button type="button" data-product="empresa"><svg class="ui-icon" aria-hidden="true"><use href="#i-building"/></svg><strong>Empresarial</strong><small>Soluciones para tu empresa y empleados</small><span class="company-select-pill">Ver opciones</span></button>
-            <button type="button" data-product="construccion-transporte"><svg class="ui-icon" aria-hidden="true"><use href="#i-hard-hat"/></svg><strong>Construcción y Transporte</strong><small>Protección para tus proyectos y carga</small><span class="company-select-pill">Ver opciones</span></button>
-          </div>
-          <div class="company-trust-bar" aria-hidden="true">
-            <span><svg class="ui-icon"><use href="#i-shield"/></svg> Atención personalizada</span>
-            <span><svg class="ui-icon"><use href="#i-info"/></svg> Cotiza en minutos</span>
-            <span><svg class="ui-icon"><use href="#i-headset"/></svg> Acompañamiento 24/7</span>
+          <div class="company-hub-screen" id="company-services" hidden>
+            <div class="company-selected-bar">
+              <span>Aseguradora seleccionada</span>
+              <span class="company-selected-pill"><img id="company-selected-logo" alt="" hidden><strong id="company-selected">Sin preferencia</strong></span>
+              <button class="company-neutral company-change-btn" type="button" id="change-insurer">Cambiar</button>
+            </div>
+            <h2>¿En qué podemos ayudarte?</h2>
+            <p class="company-screen-sub">Elige el servicio que necesitas</p>
+            <div class="company-services">
+              <button type="button" data-route="vehiculos"><svg class="ui-icon" aria-hidden="true"><use href="#i-car"/></svg><strong>Autos</strong><small>Protege tu vehículo con la mejor cobertura</small><span class="company-select-pill">Ver opciones</span></button>
+              <button type="button" data-route="hogar"><svg class="ui-icon" aria-hidden="true"><use href="#i-house"/></svg><strong>Hogar</strong><small>Seguridad para tu hogar y bienes</small><span class="company-select-pill">Ver opciones</span></button>
+              <button type="button" data-product="vida-salud"><svg class="ui-icon" aria-hidden="true"><use href="#i-heart"/></svg><strong>Vida y Salud</strong><small>Cuida lo que más te importa</small><span class="company-select-pill">Ver opciones</span></button>
+              <button type="button" data-product="empresa"><svg class="ui-icon" aria-hidden="true"><use href="#i-building"/></svg><strong>Empresarial</strong><small>Soluciones para tu empresa y empleados</small><span class="company-select-pill">Ver opciones</span></button>
+              <button type="button" data-product="construccion-transporte"><svg class="ui-icon" aria-hidden="true"><use href="#i-hard-hat"/></svg><strong>Construcción y Transporte</strong><small>Protección para tus proyectos y carga</small><span class="company-select-pill">Ver opciones</span></button>
+            </div>
+            <div class="company-trust-bar" aria-hidden="true">
+              <span><svg class="ui-icon"><use href="#i-shield"/></svg> Atención personalizada</span>
+              <span><svg class="ui-icon"><use href="#i-info"/></svg> Cotiza en minutos</span>
+              <span><svg class="ui-icon"><use href="#i-headset"/></svg> Acompañamiento 24/7</span>
+            </div>
           </div>
         </div>
       </section>
-      <div class="travel-status" id="company-travel-status" role="status" hidden>Entrando a Sky Insurance…</div>
     </section>
 
     <section class="view view-home" id="home-view" aria-label="Mundo Hogar" hidden>
@@ -216,93 +242,401 @@
 
         <button class="route-back home-back" type="button" id="home-back">← Volver al Mundo Sky</button>
 
-        <div class="home-hotspots" id="home-hotspots" aria-label="Elementos asegurables del hogar">
-          <button style="--x:46%;--y:15%" data-home-item="techo"><span>1</span> Techo</button>
-          <button style="--x:39%;--y:41%" data-home-item="paredes"><span>2</span> Paredes</button>
-          <button style="--x:62%;--y:34%" data-home-item="ventanas"><span>3</span> Ventanas</button>
-          <button style="--x:54%;--y:56%" data-home-item="puertas"><span>4</span> Puertas</button>
-          <button style="--x:50%;--y:80%" data-home-item="pisos"><span>5</span> Pisos</button>
-        </div>
+        <section id="home-choice" aria-labelledby="home-choice-title" hidden>
+          <div class="choice-heading">
+            <h2 id="home-choice-title">¿Qué quieres proteger de tu hogar?</h2>
+            <p>Elige una opción para conocer sus coberturas.</p>
+          </div>
+          <div class="choice-options">
+            <button type="button" id="choose-building">
+              <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 48 50 14 90 48M19 41V85H81V41M40 85V60H60V85"/></svg>
+              <span><strong>Mi casa o apartamento</strong>La construcción y sus instalaciones</span>
+              <b>Ver coberturas →</b>
+            </button>
+            <button type="button" id="choose-contents">
+              <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M7 49V38Q7 30 15 30H41Q49 30 49 38V49M10 75V81M46 75V81M61 45H94M67 36V29M67 53V60"/><rect x="3" y="48" width="50" height="27" rx="7"/><rect x="61" y="19" width="33" height="62" rx="4"/></svg>
+              <span><strong>Mis muebles y electrodomésticos</strong>Los bienes que tienes dentro</span>
+              <b>Ver coberturas →</b>
+            </button>
+          </div>
+          <div class="choice-footer">
+            <p>Puedes incluir ambos en una sola solicitud.</p>
+            <ol><li aria-current="step">Elige qué proteger</li><li>Conoce las coberturas</li><li>Solicita cotización</li></ol>
+            <small>Sky compara las opciones y te recomienda.</small>
+          </div>
+        </section>
 
-        <aside class="home-config home-glass" id="home-config" aria-labelledby="home-config-title">
-          <div class="home-card-head"><span class="home-card-icon"><svg class="ui-icon"><use href="#i-house"/></svg></span><div><small id="home-config-kicker">PASO 1</small><h2 id="home-config-title">Infraestructura</h2></div><button type="button" class="home-mobile-close" data-close-home-config aria-label="Cerrar configuración">×</button></div>
-          <div id="home-structure-fields">
-            <span class="home-field-title">Tipo de vivienda</span>
-            <div class="property-type" role="group" aria-label="Tipo de vivienda"><button type="button" class="is-active"><svg class="ui-icon"><use href="#i-house"/></svg>Casa</button><button type="button"><svg class="ui-icon"><use href="#i-building"/></svg>Apartamento</button></div>
-            <label class="home-field">Dirección de la vivienda<span><svg class="ui-icon"><use href="#i-pin"/></svg><input id="home-address" type="text" placeholder="Ej. Cra. 15 # 123-45, Bogotá D.C." autocomplete="street-address" maxlength="120"></span></label>
-            <div class="home-map-preview" role="img" aria-label="Vista de referencia de la fachada"><small>Vista de fachada</small><strong>Ver ubicación</strong></div>
-            <label class="home-field">Valor de la vivienda en construcción<span>$ <input id="home-building-value" type="number" min="50000000" step="10000000" value="1200000000"></span><small>No incluye el valor del terreno.</small></label>
-            <div class="home-field-grid">
-              <label class="home-field">Área construida<span><input id="home-area" type="number" min="20" max="2000" value="250"> m²</span></label>
-              <label class="home-field">Número de pisos<select id="home-floors"><option>1</option><option selected>2</option><option>3</option><option>4 o más</option></select></label>
-              <label class="home-field">Año de construcción<select id="home-year"><option>Antes de 1990</option><option>1990–2010</option><option selected>2011 en adelante</option></select></label>
-              <label class="home-field">Zona<select id="home-zone"><option>Urbana</option><option>Rural</option></select></label>
+        <dialog id="home-benefits" class="home-benefits-stage" aria-labelledby="benefits-title">
+          <div class="benefits-shell">
+            <header class="benefits-topbar">
+              <button class="home-brand-btn" id="benefits-logo-exit" type="button" aria-label="Volver al Mundo Sky"><img src="assets/sky-logo.svg" alt="Sky Insurance"></button>
+              <div class="benefits-banner">
+                <h2 id="benefits-title">Protege tu casa o apartamento</h2>
+                <p id="benefits-subtitle">Conoce las coberturas que puedes solicitar para tu vivienda.</p>
+                <small id="benefits-helper" hidden>Pulsa + para conocer cada cobertura.</small>
+              </div>
+              <form method="dialog" class="benefits-back-form"><button type="submit" class="benefits-back-btn">‹ Volver</button></form>
+            </header>
+
+            <div class="benefits-workspace">
+              <div class="benefits-col benefits-col-left" id="benefit-options-left"></div>
+              <div class="benefits-center">
+                <div class="benefit-detail-card" id="benefit-detail-card" aria-live="polite">
+                  <div class="benefit-detail-head">
+                    <span class="benefit-detail-icon" id="benefit-detail-icon" aria-hidden="true"></span>
+                    <h3 id="benefit-detail-title">Incendio y explosión</h3>
+                    <button type="button" class="benefit-detail-close" id="benefit-detail-close" aria-label="Cerrar detalle">×</button>
+                  </div>
+                  <div class="benefit-detail-body" id="benefit-detail">
+                    <div class="benefit-detail-block">
+                      <strong>¿Qué protege?</strong>
+                      <p id="benefit-detail-protects"></p>
+                    </div>
+                    <div class="benefit-detail-block">
+                      <strong>Ten en cuenta</strong>
+                      <p id="benefit-detail-note"></p>
+                    </div>
+                  </div>
+                  <button type="button" class="benefit-understood-btn" id="benefit-understood">Entendido</button>
+                </div>
+
+                <div class="benefits-cta-stack">
+                  <button type="button" class="benefits-more-btn" id="benefits-more-toggle" aria-expanded="false">Ver alcance y notas generales →</button>
+                  <div class="benefits-more-panel" id="benefits-more-panel" hidden>
+                    <p id="benefits-more-copy"></p>
+                    <ul id="benefits-more-list"></ul>
+                  </div>
+                  <button type="button" class="home-primary benefits-quote-btn" id="benefits-next">Solicitar cotización →</button>
+                  <button type="button" class="benefits-cross-link" id="benefits-add-building" hidden>También quiero proteger mi vivienda</button>
+                </div>
+              </div>
+              <div class="benefits-col benefits-col-right" id="benefit-options-right"></div>
             </div>
-            <span class="home-field-title">Material de construcción</span>
-            <div class="home-choice-grid home-choice-compact"><label><input type="radio" name="material" checked> Concreto</label><label><input type="radio" name="material"> Mampostería</label><label><input type="radio" name="material"> Acero</label><label><input type="radio" name="material"> Otro</label></div>
-            <span class="home-field-title">Seguridad del inmueble</span>
-            <div class="home-choice-grid" id="home-coverages"><label><input type="checkbox" checked data-home-coverage="Alarma"> Alarma</label><label><input type="checkbox" checked data-home-coverage="CCTV"> CCTV</label><label><input type="checkbox" checked data-home-coverage="Vigilancia"> Vigilancia</label><label><input type="checkbox" data-home-coverage="Puerta de seguridad"> Puerta de seguridad</label></div>
+
+            <footer class="benefits-footer">
+              <ol class="benefits-steps">
+                <li class="is-done">Elige qué proteger</li>
+                <li aria-current="step" class="is-active">Conoce las coberturas</li>
+                <li>Solicita cotización</li>
+              </ol>
+              <small>La inclusión, los límites y los deducibles dependen de la aseguradora y del plan contratado.</small>
+            </footer>
           </div>
-          <div id="home-contents-fields" hidden>
-            <p>Protege los bienes que hacen de tu casa un hogar.</p>
-            <label class="home-field">¿Cuál es el valor aproximado de tus muebles y enseres?<span>$ <input id="home-contents-value" type="number" min="5000000" step="5000000" value="80000000"></span><small>Incluye sala, comedor, camas, decoración y enseres en general.</small></label>
-            <div class="home-choice-grid"><label><input type="checkbox" checked data-content-type="Muebles"> Muebles</label><label><input type="checkbox" checked data-content-type="Electrodomésticos"> Electrodomésticos</label><label><input type="checkbox" checked data-content-type="Tecnología"> Tecnología</label><label><input type="checkbox" data-content-type="Objetos especiales"> Objetos especiales</label></div>
-            <span class="home-field-title">Coberturas de interés</span>
-            <div class="home-choice-grid home-risks"><label><input type="checkbox" checked data-home-risk="Incendio y explosión"> Incendio y explosión</label><label><input type="checkbox" checked data-home-risk="Daños por agua"> Daños por agua</label><label><input type="checkbox" checked data-home-risk="Robo"> Robo</label><label><input type="checkbox" checked data-home-risk="Daños eléctricos"> Daños eléctricos</label><label><input type="checkbox" checked data-home-risk="Terremoto"> Terremoto</label><label><input type="checkbox" data-home-risk="Bienes fuera del hogar"> Bienes fuera del hogar</label></div>
-            <details class="home-special-goods">
-              <summary>Bienes especiales (opcional)</summary>
-              <p>Declara por separado los bienes que quieras consultar. Omite los que ya contaste en el valor general.</p>
-              <label class="home-field">Portátiles y celulares<span>$ <input type="number" min="0" step="1" data-home-special="Portátiles y celulares"></span></label>
-              <label class="home-field">Joyas y objetos de valor<span>$ <input type="number" min="0" step="1" data-home-special="Joyas y objetos de valor"></span></label>
-              <label class="home-field">Obras de arte<span>$ <input type="number" min="0" step="1" data-home-special="Obras de arte"></span></label>
-            </details>
-          </div>
-          <button class="home-primary" id="home-continue" type="button">Confirmar y continuar <span aria-hidden="true">→</span></button>
-        </aside>
+        </dialog>
 
-        <aside class="home-summary home-glass" id="home-summary" aria-live="polite">
-          <div class="home-card-head"><span class="home-card-icon"><svg class="ui-icon"><use href="#i-shield"/></svg></span><div><small>MI PROTECCIÓN</small><h2 id="home-item-title">Infraestructura</h2></div><button type="button" class="home-mobile-close" data-close-home-summary aria-label="Cerrar protección">×</button></div>
-          <p id="home-item-description">Protege la estructura principal de tu vivienda frente a los eventos seleccionados.</p>
-          <div class="home-protection-lines"><div><span><svg class="ui-icon"><use href="#i-house"/></svg>Infraestructura</span><strong id="home-structure-value">$ 1.200.000.000</strong></div><div id="home-contents-line" hidden><span><svg class="ui-icon"><use href="#i-sofa"/></svg>Muebles y enseres</span><strong id="home-contents-summary">$ 80.000.000</strong></div></div>
-          <div class="home-value"><small>Valor total declarado</small><strong id="home-estimated-value">$ 1.200.000.000</strong></div>
-          <button class="home-primary" id="home-quote" type="button">Siguiente: Resumen <span aria-hidden="true">→</span></button>
-        </aside>
+        <div class="hogar-wizard" id="hogar-wizard" hidden>
+          <header class="hw-topbar">
+            <button class="home-brand-btn" id="hw-logo-exit" type="button" aria-label="Volver al Mundo Sky"><img src="assets/sky-logo.svg" alt="Sky Insurance"></button>
+            <div class="hw-banner" id="hw-banner">
+              <h2 id="hw-title">Tu hogar merece estar protegido.</h2>
+              <p id="hw-subtitle">Cuéntanos sobre él. En Sky comparamos las opciones para ti.</p>
+              <div class="hw-insurer-badge" id="hw-insurer-badge" hidden>
+                <span>Aseguradora elegida:</span>
+                <img id="hw-insurer-logo" alt="">
+                <strong id="hw-insurer-name"></strong>
+              </div>
+            </div>
+            <button class="benefits-back-btn hw-back-btn" id="hw-back" type="button">‹ Volver</button>
+          </header>
 
-        <div class="home-mobile-actions">
-          <button type="button" id="open-home-config">Configurar</button>
-          <button type="button" id="open-home-summary">Ver protección</button>
+          <nav class="hw-stepper" id="hw-stepper" aria-label="Pasos de cotización de hogar">
+            <button type="button" class="hw-step is-active" data-hw-jump="1">
+              <span class="hw-step-icon"><svg class="ui-icon" aria-hidden="true"><use href="#i-house"/></svg></span>
+              <span class="hw-step-text"><b>1 Tú y tu vivienda</b><small>Estás aquí</small></span>
+            </button>
+            <button type="button" class="hw-step" data-hw-jump="2">
+              <span class="hw-step-icon"><svg class="ui-icon" aria-hidden="true"><use href="#i-sofa"/></svg></span>
+              <span class="hw-step-text"><b>2 Tu hogar y tus bienes</b><small>Siguiente paso</small></span>
+            </button>
+            <button type="button" class="hw-step" data-hw-jump="3">
+              <span class="hw-step-icon"><svg class="ui-icon" aria-hidden="true"><use href="#i-check-circle"/></svg></span>
+              <span class="hw-step-text"><b>3 Revisa y prepara</b><small>Siguiente paso</small></span>
+            </button>
+          </nav>
+
+          <!-- PASO 1: Tú y tu vivienda (Canva Página 2) -->
+          <form class="hw-step-pane" id="hw-pane-1" novalidate>
+            <div class="hw-grid">
+              <section class="hw-card">
+                <div class="hw-row-2">
+                  <label class="hw-field">
+                    <span class="hw-label-row">Tipo de documento * <button type="button" class="field-help-btn" data-help="Elige el documento del titular que aparecerá en la póliza: Cédula para persona natural o NIT si el inmueble está a nombre de una empresa." aria-label="Ayuda sobre tipo de documento">i</button></span>
+                    <select id="hw-id-type" required>
+                      <option value="" selected>Selecciona</option>
+                      <option value="Cédula de ciudadanía">Cédula de ciudadanía</option>
+                      <option value="Cédula de extranjería">Cédula de extranjería</option>
+                      <option value="NIT">NIT</option>
+                      <option value="Pasaporte">Pasaporte</option>
+                    </select>
+                  </label>
+                  <label class="hw-field">
+                    <span>Número de documento *</span>
+                    <input id="hw-id-number" type="text" placeholder="Ej. 1090123456" maxlength="30" required>
+                  </label>
+                </div>
+                <label class="hw-field">
+                  <span>Nombres y apellidos *</span>
+                  <input id="hw-name" type="text" placeholder="Nombre completo" autocomplete="name" maxlength="80" required>
+                </label>
+                <div class="hw-row-2">
+                  <label class="hw-field">
+                    <span>Ciudad o municipio *</span>
+                    <input id="hw-city" type="text" placeholder="Ej. Bogotá D.C." maxlength="60" required>
+                  </label>
+                  <label class="hw-field">
+                    <span>Tipo de vivienda *</span>
+                    <select id="hw-property-type" required>
+                      <option value="" selected>Selecciona</option>
+                      <option value="Casa">Casa</option>
+                      <option value="Apartamento">Apartamento</option>
+                    </select>
+                  </label>
+                </div>
+                <label class="hw-field">
+                  <span>Dirección de la vivienda *</span>
+                  <input id="hw-address" type="text" placeholder="Ej. Calle 125 # 15-42" autocomplete="street-address" maxlength="120" required>
+                </label>
+                <label class="hw-field">
+                  <span>Apartamento, torre, conjunto y piso (opcional)</span>
+                  <input id="hw-address-extra" type="text" placeholder="Completa si corresponde" maxlength="80">
+                </label>
+              </section>
+
+              <section class="hw-card hw-map-card">
+                <h3>Confirma dónde está tu vivienda</h3>
+                <div class="hw-map-visual" aria-label="Mapa ilustrativo de ubicación">
+                  <div class="hw-map-search-pill"><svg class="ui-icon" aria-hidden="true"><use href="#i-pin"/></svg><span id="hw-map-label">Ingresa tu dirección para ubicarla</span></div>
+                  <div class="hw-map-grid" aria-hidden="true">
+                    <span class="hw-map-road r1"></span>
+                    <span class="hw-map-road r2"></span>
+                    <span class="hw-map-road r3"></span>
+                    <span class="hw-map-pin"><svg class="ui-icon"><use href="#i-pin"/></svg></span>
+                  </div>
+                </div>
+                <div class="hw-streetview-card">
+                  <div class="hw-sv-head"><span>Vista ilustrativa de fachada</span><b>Sin mapa en vivo</b></div>
+                  <div class="hw-sv-photo"><span id="hw-sv-caption">Ingresa tu dirección para confirmarla manualmente</span></div>
+                </div>
+                <label class="hw-check-inline">
+                  <input type="checkbox" id="hw-location-confirm" required>
+                  <span>Confirmo manualmente la ubicación y dirección de mi vivienda. *</span>
+                </label>
+                <small class="hw-muted">Vista ilustrativa. Si editas la dirección deberás confirmarla nuevamente.</small>
+              </section>
+            </div>
+            <p class="hw-error-banner" id="hw-error-1" role="alert" hidden></p>
+            <div class="hw-cta-wrap">
+              <button type="submit" class="home-primary hw-cta-btn">Continuar →</button>
+              <small>Puedes volver y corregir tus datos antes de preparar tu borrador.</small>
+            </div>
+          </form>
+
+          <!-- PASO 2: Tu hogar y tus bienes (Canva Página 2) -->
+          <form class="hw-step-pane" id="hw-pane-2" hidden novalidate>
+            <div class="hw-grid">
+              <section class="hw-card" id="hw-building-details-card">
+                <div class="hw-row-2">
+                  <label class="hw-field">
+                    <span>Pisos de la casa o edificio *</span>
+                    <input id="hw-floors" type="number" min="1" max="80" placeholder="Ej. 2" required>
+                  </label>
+                  <label class="hw-field">
+                    <span>Piso del apartamento (opcional)</span>
+                    <input id="hw-apt-floor" type="text" placeholder="Ej. Piso 4" maxlength="20">
+                  </label>
+                </div>
+                <div class="hw-row-2">
+                  <label class="hw-field">
+                    <span>Zona urbana o rural *</span>
+                    <select id="hw-zone" required>
+                      <option value="" selected>Selecciona</option>
+                      <option value="Urbana">Urbana</option>
+                      <option value="Rural">Rural</option>
+                    </select>
+                  </label>
+                  <label class="hw-field">
+                    <span>Año de construcción *</span>
+                    <input id="hw-year" type="number" min="1900" max="2030" placeholder="Ej. 2015" required>
+                  </label>
+                </div>
+                <div class="hw-row-2">
+                  <label class="hw-field">
+                    <span>Material de construcción *</span>
+                    <select id="hw-material" required>
+                      <option value="" selected>Selecciona</option>
+                      <option value="Concreto reforzado">Concreto reforzado</option>
+                      <option value="Mampostería">Mampostería</option>
+                      <option value="Acero">Acero</option>
+                      <option value="Otro">Otro</option>
+                    </select>
+                  </label>
+                  <label class="hw-field">
+                    <span class="hw-label-row">Conjunto cerrado * <button type="button" class="field-help-btn" data-help="Indica si tu vivienda está dentro de una unidad residencial o condominio con portería o acceso controlado." aria-label="Ayuda sobre conjunto cerrado">i</button></span>
+                    <select id="hw-gated" required>
+                      <option value="" selected>Selecciona</option>
+                      <option value="Sí">Sí</option>
+                      <option value="No">No</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="hw-row-2">
+                  <label class="hw-field">
+                    <span class="hw-label-row">Uso actual de la vivienda * <button type="button" class="field-help-btn" data-help="Habitada: vives en ella. Arrendada: está alquilada a terceros. Otra: vivienda vacacional o desocupada temporalmente." aria-label="Ayuda sobre uso actual">i</button></span>
+                    <select id="hw-usage" required>
+                      <option value="" selected>Selecciona</option>
+                      <option value="Habitada">Habitada</option>
+                      <option value="Arrendada">Arrendada</option>
+                      <option value="Otra">Otra</option>
+                    </select>
+                  </label>
+                  <div class="hw-field">
+                    <span>Elementos de seguridad (opcional)</span>
+                    <div class="hw-security-chips">
+                      <label><input type="checkbox" data-hw-security="Alarma"><span>Alarma</span></label>
+                      <label><input type="checkbox" data-hw-security="Vigilancia"><span>Vigilancia</span></label>
+                      <label><input type="checkbox" data-hw-security="CCTV"><span>CCTV</span></label>
+                      <label><input type="checkbox" data-hw-security="Puerta de seguridad"><span>Puerta seg.</span></label>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="hw-card">
+                <h3>¿Qué deseas asegurar?</h3>
+                <div id="hw-building-value-wrap">
+                  <label class="hw-field">
+                    <span class="hw-label-row">Valor del inmueble (COP) * <button type="button" class="field-help-btn" data-help="Corresponde al valor estimado de reconstrucción de tu casa o apartamento, sin incluir el valor del terreno. Ingresa solo números en pesos." aria-label="Ayuda sobre valor del inmueble">i</button></span>
+                    <input id="hw-building-value" type="number" min="1000000" step="1000000" placeholder="Ej. 300000000" required>
+                  </label>
+                  <div class="hw-field">
+                    <span class="hw-label-row">¿Incluyes muebles y electrodomésticos? * <button type="button" class="field-help-btn" data-help="Te permite incluir en la misma cotización el seguro de los bienes dentro de tu hogar (sala, camas, electrodomésticos y tecnología)." aria-label="Ayuda sobre incluir muebles">i</button></span>
+                    <div class="hw-toggle-pair" role="group" aria-label="¿Incluyes muebles y electrodomésticos?">
+                      <button type="button" id="hw-inc-yes" aria-pressed="false">Sí, incluirlos</button>
+                      <button type="button" id="hw-inc-no" aria-pressed="false">Solo vivienda</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="hw-contents-value-wrap" hidden>
+                  <label class="hw-field">
+                    <span>Valor de muebles y electrodomésticos (COP) *</span>
+                    <input id="hw-contents-value" type="number" min="1000000" step="500000" placeholder="Ej. 30000000">
+                  </label>
+                  <div class="hw-specials">
+                    <span class="hw-specials-title">Bienes especiales (opcional · suma adicional)</span>
+                    <label class="hw-special-row"><span>Portátiles y celulares</span><input type="number" min="0" step="500000" placeholder="Valor COP" data-hw-special="Portátiles y celulares"></label>
+                    <label class="hw-special-row"><span>Joyas y objetos de valor</span><input type="number" min="0" step="500000" placeholder="Valor COP" data-hw-special="Joyas y objetos de valor"></label>
+                    <label class="hw-special-row"><span>Obras de arte</span><input type="number" min="0" step="500000" placeholder="Valor COP" data-hw-special="Obras de arte"></label>
+                  </div>
+                </div>
+              </section>
+            </div>
+            <p class="hw-error-banner" id="hw-error-2" role="alert" hidden></p>
+            <div class="hw-cta-wrap">
+              <button type="submit" class="home-primary hw-cta-btn">Continuar a revisión →</button>
+              <small>Ningún importe se asume automáticamente: solo declaras lo que ingreses.</small>
+            </div>
+          </form>
+
+          <!-- PASO 3: Fotos y documentos + Resumen de tu solicitud (Canva Página 2) -->
+          <form class="hw-step-pane" id="hw-pane-3" hidden novalidate>
+            <div class="hw-grid">
+              <section class="hw-card hw-docs-card">
+                <h3 id="hw-docs-heading">Fotos y documentos</h3>
+                <div class="hw-upload-group" id="hw-up-interior">
+                  <div class="hw-upload-head">
+                    <div><strong id="hw-up-interior-title">Fotos interiores de tu vivienda</strong><small id="hw-up-interior-sub">Agrega fotos actuales de tus espacios o bienes.</small></div>
+                    <label class="hw-upload-btn"><svg class="ui-icon" aria-hidden="true"><use href="#i-camera"/></svg> Agregar fotos<input type="file" id="hw-photos-interior" accept="image/*" multiple hidden></label>
+                  </div>
+                  <div class="hw-upload-previews" id="hw-prev-interior"></div>
+                </div>
+                <div class="hw-upload-group" id="hw-up-exterior">
+                  <div class="hw-upload-head">
+                    <div><strong>Fotos exteriores de tu vivienda</strong><small>Incluye la fachada y otras zonas.</small></div>
+                    <label class="hw-upload-btn"><svg class="ui-icon" aria-hidden="true"><use href="#i-camera"/></svg> Agregar fotos<input type="file" id="hw-photos-exterior" accept="image/*" multiple hidden></label>
+                  </div>
+                  <div class="hw-upload-previews" id="hw-prev-exterior"></div>
+                </div>
+                <div class="hw-upload-group" id="hw-up-id">
+                  <div class="hw-upload-head">
+                    <div><strong>Documento de identidad</strong><small>Frente y reverso del titular.</small></div>
+                    <label class="hw-upload-btn"><svg class="ui-icon" aria-hidden="true"><use href="#i-upload"/></svg> Adjuntar documento<input type="file" id="hw-doc-id" accept="image/*,.pdf" multiple hidden></label>
+                  </div>
+                  <div class="hw-upload-previews" id="hw-prev-id"></div>
+                </div>
+                <div class="hw-upload-group" id="hw-up-rph">
+                  <div class="hw-upload-head">
+                    <div><strong id="hw-up-rph-title">Reglamento de propiedad horizontal (cuando aplique)</strong><small id="hw-up-rph-sub">Solo si tu inmueble está en copropiedad.</small></div>
+                    <label class="hw-upload-btn"><svg class="ui-icon" aria-hidden="true"><use href="#i-upload"/></svg> Adjuntar archivo<input type="file" id="hw-doc-rph" accept=".pdf,image/*" hidden></label>
+                  </div>
+                  <div class="hw-upload-previews" id="hw-prev-rph"></div>
+                </div>
+                <small class="hw-muted" id="hw-docs-note-building">Si la vivienda se construyó en 1980 o antes, ten listas fotos actualizadas. Este sitio no sube archivos a un servidor: los archivos seleccionados se listan para que los adjuntes manualmente en tu correo o WhatsApp.</small>
+                <small class="hw-muted" id="hw-docs-note-contents" hidden>Si declaras bienes especiales, ten a mano fotos o facturas de referencia. Este sitio no sube archivos a un servidor: podrás adjuntarlos directamente en tu correo o WhatsApp con el asesor.</small>
+              </section>
+
+              <section class="hw-card hw-summary-card">
+                <h3 id="hw-summary-heading">Resumen de tu solicitud</h3>
+                <div class="hw-summary-list" id="hw-summary-list"></div>
+                <div class="hw-row-2 hw-contact-inline">
+                  <label class="hw-field">
+                    <span>Celular de contacto *</span>
+                    <input id="hw-phone" type="tel" pattern="[+0-9 ]{7,20}" placeholder="Ej. 300 123 4567" inputmode="tel" autocomplete="tel" maxlength="20" required>
+                  </label>
+                  <label class="hw-field">
+                    <span>Correo electrónico *</span>
+                    <input id="hw-email" type="email" placeholder="nombre@correo.com" autocomplete="email" maxlength="120" required>
+                  </label>
+                </div>
+                <div class="hw-allies-strip">
+                  <div class="hw-allies-head">
+                    <small id="hw-allies-copy">Compararemos opciones de HDI, Seguros del Estado y Seguros Mundial.</small>
+                    <button type="button" class="hw-insurer-switch-btn" id="hw-insurer-switch" hidden>Comparar con las 3 aseguradoras</button>
+                  </div>
+                  <div class="home-review-logos" id="hw-allies-logos">
+                    <span data-ally-card="HDI Seguros"><img src="assets/company/hdi.svg" alt="HDI Seguros"></span>
+                    <span data-ally-card="Seguros del Estado"><img src="assets/company/estado.svg" alt="Seguros del Estado"></span>
+                    <span data-ally-card="Seguros Mundial"><img src="assets/company/mundial.svg" alt="Seguros Mundial"></span>
+                  </div>
+                </div>
+                <label class="hw-check-inline">
+                  <input type="checkbox" id="hw-consent" required>
+                  <span>Autorizo el tratamiento de mis datos personales para gestionar esta solicitud. *</span>
+                </label>
+              </section>
+            </div>
+            <p class="hw-error-banner" id="hw-error-3" role="alert" hidden></p>
+            <div class="hw-cta-wrap">
+              <div class="hw-submit-row">
+                <button type="submit" value="email" class="home-primary hw-cta-btn">Preparar borrador por correo →</button>
+                <button type="submit" value="whatsapp" class="hw-whatsapp-alt">Preparar borrador en WhatsApp ↗</button>
+              </div>
+              <small>La solicitud solo queda enviada cuando confirmas el envío en tu aplicación de correo o WhatsApp. No activa cobertura.</small>
+            </div>
+          </form>
+
+          <!-- FIN DE COTIZACIÓN: 3 pantallas interactivas honestas según Canva Página 2 -->
+          <section class="hw-finale" id="hw-pane-done" hidden aria-live="polite">
+            <div class="hw-finale-emblem" id="hw-finale-emblem" aria-hidden="true"><svg class="ui-icon"><use href="#i-shield"/></svg></div>
+            <h2 id="hw-finale-title">¡Borrador de solicitud listo!</h2>
+            <div class="hw-finale-box">
+              <strong id="hw-finale-lead">Confirma el envío desde tu aplicación de correo o WhatsApp.</strong>
+              <p id="hw-finale-copy">Cuando envíes el mensaje y adjuntes los soportes, nuestro equipo gestionará tus propuestas. Si cerraste el borrador por accidente, puedes abrirlo de nuevo o volver a editar tus datos.</p>
+            </div>
+            <div class="hw-finale-tabs" role="tablist" aria-label="Etapas del proceso">
+              <button type="button" role="tab" aria-selected="true" class="is-active" data-finale-tab="received">✓ Borrador preparado</button>
+              <button type="button" role="tab" aria-selected="false" data-finale-tab="comparing">Comparación de opciones</button>
+              <button type="button" role="tab" aria-selected="false" data-finale-tab="contact">Te contactaremos</button>
+            </div>
+            <div class="hw-finale-actions">
+              <a class="home-primary hw-cta-btn" id="hw-finale-reopen" href="#">Abrir borrador de nuevo ↗</a>
+              <button type="button" class="hw-finale-alt" id="hw-finale-city">Volver a Mundo Sky ›</button>
+              <button type="button" class="hw-finale-alt" id="hw-finale-secondary">Solicitar otra cotización ›</button>
+            </div>
+            <button type="button" class="hw-reopen-link hw-edit-back-btn" id="hw-finale-edit">‹ Cancelé el borrador: volver y editar datos</button>
+            <small class="hw-finale-note">Preparar el borrador no constituye envío automático ni activa cobertura.</small>
+          </section>
         </div>
-
-        <div class="home-bottom-nav" aria-label="Navegación del mundo Hogar">
-          <button type="button" data-home-section="infraestructura" class="is-active"><svg class="ui-icon"><use href="#i-shield"/></svg><span><b>Protege tu hogar</b><small>Ante daños accidentales</small></span></button>
-          <button type="button" data-home-section="muebles"><svg class="ui-icon"><use href="#i-settings"/></svg><span><b>Coberturas a tu medida</b><small>Según tus condiciones</small></span></button>
-          <button type="button" id="home-assistance"><svg class="ui-icon"><use href="#i-headset"/></svg><span><b>Acompañamiento</b><small>Personalizado por Sky</small></span></button>
-        </div>
-      </div>
-
-      <div class="home-question" id="home-question" hidden>
-        <div class="home-question-card" role="dialog" aria-modal="true" aria-labelledby="home-question-title">
-          <span class="home-question-icon" aria-hidden="true"><svg class="ui-icon"><use href="#i-sofa"/></svg></span>
-          <small>PASO 2 DE 3</small>
-          <h2 id="home-question-title">¿Deseas asegurar tus muebles y enseres?</h2>
-          <p>Tu cotización de infraestructura se conservará y continuarás al panel de muebles y enseres sin perder la información registrada.</p>
-          <div><button type="button" id="home-no-furniture">No, solo infraestructura</button><button type="button" class="home-primary" id="home-yes-furniture">Sí, continuar →</button></div>
-        </div>
-      </div>
-
-      <div class="home-review" id="home-review" hidden>
-        <form class="home-review-card" id="home-review-form" role="dialog" aria-modal="true" aria-labelledby="home-review-title">
-          <div class="home-review-head"><div><small>PASO 3 DE 3</small><h2 id="home-review-title">Revisa tu solicitud de hogar</h2><p>Confirma tus datos antes de enviarlos a Sky Insurance.</p></div><button type="button" id="home-review-close" aria-label="Volver a la cotización">×</button></div>
-          <div class="home-review-grid">
-            <section><h3>Tu vivienda</h3><div><span>Dirección</span><strong id="review-home-address"></strong></div><div><span>Tipo de vivienda</span><strong id="review-home-property"></strong></div><div><span>Valor declarado</span><strong id="review-home-value"></strong></div></section>
-            <section id="review-contents-section"><h3>Tus muebles y enseres</h3><div><span>Valor declarado</span><strong id="review-contents-value"></strong></div><div><span>Categorías</span><strong id="review-contents-types"></strong></div><div class="review-wide"><span>Coberturas de interés</span><strong id="review-home-risks"></strong></div><div class="review-wide" id="review-home-special-row" hidden><span>Bienes especiales incluidos en el valor</span><strong id="review-home-special"></strong></div></section>
-          </div>
-          <fieldset class="home-contact"><legend>Datos de contacto</legend><label>Nombre completo<input id="home-contact-name" name="name" required autocomplete="name" maxlength="80"></label><label>Celular<input id="home-contact-phone" name="phone" required inputmode="tel" autocomplete="tel" maxlength="20"></label><label>Correo electrónico<input id="home-contact-email" name="email" type="email" required autocomplete="email" maxlength="120"></label></fieldset>
-          <label class="home-consent"><input type="checkbox" id="home-data-consent" required> Autorizo el tratamiento de mis datos para gestionar esta solicitud.</label>
-          <div class="home-review-actions"><button class="home-primary" type="submit" value="email">Abrir correo de cotización ↗</button><button type="submit" value="whatsapp">Continuar en WhatsApp ↗</button><button type="button" id="home-review-back">← Volver</button></div>
-          <small class="home-review-note" id="home-email-hint">La solicitud se abre como borrador. Revísala y envíala desde tu aplicación de correo.</small>
-          <small class="home-review-note">Enviar la solicitud no activa cobertura. La cotización está sujeta a revisión y aceptación de la aseguradora.</small>
-        </form>
       </div>
     </section>
 
@@ -362,26 +696,120 @@
         </div>
       </div>
       <div class="vehicle-film" id="vehicle-film" hidden>
-        <video id="vehicle-film-video" playsinline preload="metadata"></video>
+        <video id="vehicle-film-video" muted playsinline preload="none"></video>
         <div class="vehicle-film-shade"></div>
         <div class="vehicle-film-controls"><span id="vehicle-film-label">Conociendo tu protección…</span><button type="button" id="vehicle-film-skip">Ir a cotizar →</button><button type="button" id="vehicle-film-close" aria-label="Cerrar video">×</button></div>
       </div>
     </section>
+    <video class="company-film" id="company-film" muted playsinline preload="none" hidden aria-label="Recorrido de Sky Insurance"></video>
+    <button class="skip-film company-skip" id="company-skip" type="button" hidden>Saltar transición →</button>
   </main>
 
   <div class="world-footer" id="world-footer" inert>
-    <button class="advisor-button" id="advisor-button" type="button"><span aria-hidden="true">◉</span> Habla con un asesor</button>
+    <button class="advisor-button" id="advisor-button" type="button">Habla con un asesor <span aria-hidden="true">›</span></button>
     <div class="gesture-help" aria-label="Controles de exploración"><span><svg class="ui-icon" aria-hidden="true"><use href="#i-move"/></svg> Arrastra para explorar</span><span><svg class="ui-icon" aria-hidden="true"><use href="#i-target"/></svg> Rueda para acercar</span><span><svg class="ui-icon" aria-hidden="true"><use href="#i-pointer"/></svg> Toca los puntos azules</span></div>
-    <button class="whatsapp-button" id="quick-quote" type="button"><span aria-hidden="true">◉</span> Cotiza tu seguro</button>
+    <button class="whatsapp-button" id="quick-quote" type="button"><svg class="ui-icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> Cotiza tu seguro <span aria-hidden="true">›</span></button>
   </div>
 
   <div class="guide-overlay" id="guide-overlay" hidden>
     <div class="drawer-scrim" data-close-guide></div>
     <aside class="guide-panel" role="dialog" aria-modal="true" aria-labelledby="guide-title">
       <div class="drawer-head"><img src="assets/sky-logo.svg" alt="Sky Insurance"><button type="button" class="close-btn" data-close-guide aria-label="Cerrar guía">×</button></div>
-      <div class="drawer-body"><span class="section-kicker">BIENVENIDO AL MUNDO SKY</span><h2 id="guide-title">Explora y descubre tu protección.</h2><p>Arrastra la ciudad para recorrerla, usa la rueda para acercarte y selecciona los puntos azules. El menú reúne todos los mundos disponibles.</p><div class="guide-steps"><span>01 <strong>Explora</strong></span><span>02 <strong>Elige un mundo</strong></span><span>03 <strong>Solicita una cotización</strong></span></div><button class="primary-btn" type="button" id="close-guide-cta">Explorar la ciudad <span aria-hidden="true">→</span></button></div>
+      <div class="drawer-body"><span class="section-kicker">BIENVENIDO AL MUNDO SKY</span><h2 id="guide-title">Explora y descubre tu protección.</h2><p>Arrastra la ciudad para recorrerla, usa la rueda para acercarte y selecciona los puntos azules. El menú reúne todos los mundos disponibles.</p><div class="guide-steps"><span>01 <strong>Explora</strong></span><span>02 <strong>Elige un mundo</strong></span><span>03 <strong>Solicita una cotización</strong></span></div><button class="primary-btn" type="button" id="close-guide-cta">Explorar la ciudad <span aria-hidden="true">→</span></button><button class="guide-catalog-link" type="button" id="open-catalog-guide">Leer catálogo y coberturas en texto ›</button></div>
     </aside>
   </div>
+
+  <section class="catalog-overlay" id="catalog-overlay" aria-labelledby="catalog-heading" aria-hidden="true">
+    <div class="drawer-scrim" data-close-catalog></div>
+    <div class="catalog-panel" role="dialog" aria-modal="true" aria-labelledby="catalog-heading">
+      <header class="catalog-head">
+        <div>
+          <span class="section-kicker">CATÁLOGO DE SEGUROS SKY INSURANCE</span>
+          <h2 id="catalog-heading">Guía de pólizas, coberturas y requisitos</h2>
+          <p>Consulta qué protege cada seguro y qué datos necesitas para cotizar sin depender de imágenes o videos.</p>
+        </div>
+        <button type="button" class="close-btn" data-close-catalog aria-label="Cerrar catálogo">×</button>
+      </header>
+      <div class="catalog-grid">
+        <article class="catalog-card">
+          <h3>Seguro de Hogar · Vivienda</h3>
+          <p>Protege la construcción e instalaciones de tu casa o apartamento frente a incendio, explosión, terremoto, vidrios, daños por agua, fenómenos naturales y alojamiento temporal.</p>
+          <ul>
+            <li><strong>Qué asegura:</strong> estructura de casa o apartamento (valor de reconstrucción).</li>
+            <li><strong>Datos para cotizar:</strong> titular, dirección, pisos, zona urbana/rural, año, material, uso y valor del inmueble.</li>
+          </ul>
+          <a class="catalog-cta" href="#hogar" data-catalog-route="hogar-vivienda">Cotizar seguro de vivienda →</a>
+        </article>
+        <article class="catalog-card">
+          <h3>Seguro de Hogar · Muebles y electrodomésticos</h3>
+          <p>Asegura los bienes dentro de tu vivienda sin necesidad de cotizar la construcción: muebles, electrodomésticos, equipos y bienes especiales opcionales (portátiles, joyas y obras de arte).</p>
+          <ul>
+            <li><strong>Qué cubre:</strong> incendio, daños por agua, robo según plan, daños eléctricos, terremoto y bienes fuera del hogar.</li>
+            <li><strong>Datos para cotizar:</strong> datos del titular, dirección de la vivienda y valor de muebles y bienes especiales.</li>
+          </ul>
+          <a class="catalog-cta" href="#muebles" data-catalog-route="hogar-muebles">Cotizar seguro de muebles →</a>
+        </article>
+        <article class="catalog-card">
+          <h3>Seguros de Vehículos y Autos Particulares</h3>
+          <p>Respaldo para autos particulares, taxis, transporte público, vehículos de carga y pólizas colectivas con comparación entre HDI Seguros, Seguros del Estado y Seguros Mundial.</p>
+          <ul>
+            <li><strong>Qué cubre:</strong> daños propios, hurto, responsabilidad civil extracontractual y asistencias según plan.</li>
+            <li><strong>Datos para cotizar:</strong> documento del titular, ciudad, placa, modelo (año), prenda financiera y referencia.</li>
+          </ul>
+          <a class="catalog-cta" href="#vehiculos" data-catalog-route="vehiculos">Cotizar seguro de vehículos →</a>
+        </article>
+        <article class="catalog-card">
+          <h3>Seguro para Motos</h3>
+          <p>Protección específica para motocicletas de uso particular frente a daños, hurto y responsabilidad civil, con explicación clara de prenda financiera y documentos.</p>
+          <ul>
+            <li><strong>Qué asegura:</strong> motocicletas con placa colombiana (ej. ABC12D) y accesorios declarados.</li>
+            <li><strong>Datos para cotizar:</strong> documento del propietario, ciudad de circulación, placa de moto, año y prenda financiera.</li>
+          </ul>
+          <a class="catalog-cta" href="#motos" data-catalog-route="moto">Cotizar seguro de moto →</a>
+        </article>
+        <article class="catalog-card">
+          <h3>Empresarial y Aliados</h3>
+          <p>Elige tu aseguradora aliada preferida (Seguros del Estado, Seguros Mundial o HDI Seguros) o solicita una comparación abierta para proteger tu operación empresarial.</p>
+          <ul>
+            <li><strong>Qué cubre:</strong> activos corporativos, patrimonio empresarial, empleados y continuidad operativa.</li>
+            <li><strong>Datos para cotizar:</strong> razón social o NIT, actividad económica y ciudad de operación.</li>
+          </ul>
+          <a class="catalog-cta" href="#empresarial" data-catalog-route="empresa">Explorar recepción empresarial →</a>
+        </article>
+        <article class="catalog-card">
+          <h3>Vida y Salud</h3>
+          <p>Acompañamiento médico y respaldo económico para ti y tu familia con planes individuales o familiares.</p>
+          <ul>
+            <li><strong>Qué cubre:</strong> respaldo por fallecimiento, incapacidad, hospitalización y cobertura médica según plan.</li>
+            <li><strong>Datos para cotizar:</strong> personas a asegurar, fecha de nacimiento, ciudad y datos de contacto.</li>
+          </ul>
+          <a class="catalog-cta" href="#vida-salud" data-catalog-route="vida">Cotizar Vida y Salud →</a>
+        </article>
+        <article class="catalog-card">
+          <h3>Pymes y Comercio</h3>
+          <p>Protección diseñada para comercios, oficinas y pequeñas empresas frente a daños materiales, hurto e interrupción del negocio.</p>
+          <ul>
+            <li><strong>Qué asegura:</strong> local, maquinaria, mercancía, equipos electrónicos y responsabilidad civil.</li>
+            <li><strong>Datos para cotizar:</strong> razón social, NIT, ciudad, actividad CIIU y valores asegurados.</li>
+          </ul>
+          <a class="catalog-cta" href="#pymes" data-catalog-route="pymes">Cotizar seguro Pymes →</a>
+        </article>
+        <article class="catalog-card">
+          <h3>Construcción, Transporte y Responsabilidad Civil</h3>
+          <p>Soluciones técnicas para obras civiles, transporte de mercancías en tránsito y protección ante reclamaciones de terceros.</p>
+          <ul>
+            <li><strong>Qué cubre:</strong> todo riesgo construcción, carga terrestre/urbana y responsabilidad civil extracontractual.</li>
+            <li><strong>Datos para cotizar:</strong> tipo de proyecto o mercancía, valor a asegurar, ciudad y datos de contacto.</li>
+          </ul>
+          <div class="catalog-cta-row">
+            <a class="catalog-cta" href="#construccion" data-catalog-route="construccion">Construcción →</a>
+            <a class="catalog-cta" href="#transporte" data-catalog-route="transporte">Transporte →</a>
+            <a class="catalog-cta" href="#responsabilidad-civil" data-catalog-route="responsabilidad">Resp. Civil →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
 
   <div class="panel-overlay" id="panel-overlay" hidden>
     <div class="panel-scrim" data-close-panel></div>
