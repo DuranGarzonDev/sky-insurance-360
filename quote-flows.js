@@ -27,15 +27,17 @@
     field('birth', 'Fecha de nacimiento', 'date'),
     field('city', 'Ciudad de residencia', 'text', { placeholder: 'Escribe la ciudad' })
   ];
-  const vehicleApplicant = (heroTitle) => metaStep({
+  const vehicleApplicant = (heroTitle, stepShort = 'Vehículo') => metaStep({
     title: 'Datos básicos',
     shortLabel: 'Datos básicos',
     heroTitle,
     heroSubtitle: 'Comienza tu cotización.',
     sectionTitle: 'Comencemos con tus datos',
-    nextLabel: 'Continuar a Vehículo →'
+    nextLabel: `Continuar a ${stepShort} →`
   },
-    select('idType', 'Tipo de documento', ['Cédula de ciudadanía', 'Cédula de extranjería', 'NIT', 'Otro']),
+    select('idType', 'Tipo de documento', ['Cédula de ciudadanía', 'Cédula de extranjería', 'NIT', 'Otro'], {
+      help: 'Elige el documento del titular que aparecerá en la póliza: Cédula (CC/CE) para persona natural o NIT si el vehículo está a nombre de una empresa.'
+    }),
     field('document', 'Número de documento', 'text', { placeholder: 'Número de documento' }),
     field('applicant', 'Nombres y apellidos o razón social', 'text', { placeholder: 'Nombre completo', full: true }),
     optional('birth', 'Fecha de nacimiento', 'date'),
@@ -48,19 +50,19 @@
     heroTitle: 'Ya casi está listo.',
     heroSubtitle: 'Completa tus datos de contacto.',
     sectionTitle: 'Contacto y documentos',
-    nextLabel: 'Revisar solicitud →',
+    nextLabel: 'Preparar borrador →',
     docs: [
-      ['Documento de identidad', 'Ambas caras'],
-      ['Tarjeta de propiedad', 'Del vehículo'],
-      ['Cámara de comercio', 'Solo si es NIT']
+      { key: 'doc_id', title: 'Documento de identidad', sub: 'Ambas caras' },
+      { key: 'doc_prop', title: 'Tarjeta de propiedad', sub: 'Del vehículo' },
+      { key: 'doc_camara', title: 'Cámara de comercio', sub: 'Solo si es NIT', when: ['idType', 'NIT'] }
     ]
   },
     field('phone', 'Celular / WhatsApp', 'tel', { placeholder: 'Número de celular' }),
     field('email', 'Correo electrónico', 'email', { placeholder: 'nombre@correo.com', optional: true }),
     field('consent', 'Autorizo el tratamiento de mis datos personales para gestionar esta solicitud.', 'consent', { full: true })
   );
-  const individual = (heroTitle, vehicleNoun, stepShort, details) => [
-    vehicleApplicant(heroTitle),
+  const individual = (heroTitle, vehicleNoun, stepShort, details, plateType = 'plate') => [
+    vehicleApplicant(heroTitle, stepShort),
     metaStep({
       title: 'Información del vehículo',
       shortLabel: stepShort,
@@ -69,9 +71,12 @@
       sectionTitle: 'Información del vehículo',
       nextLabel: 'Continuar a Contacto →'
     },
-      field('plate', 'Placa del vehículo', 'plate', { placeholder: `Escribe la placa de ${vehicleNoun}`, full: true }),
+      field('plate', 'Placa del vehículo', plateType, { placeholder: plateType === 'motoPlate' ? 'Ej. ABC12D' : 'Ej. ABC123', full: true }),
       field('year', 'Modelo (año)', 'year', { placeholder: 'Ej. 2022' }),
-      yesNo('lien', '¿Tiene prenda financiera?', { chips: true }),
+      yesNo('lien', '¿Tiene prenda financiera?', {
+        chips: true,
+        help: 'Indica si tu vehículo todavía está financiado con un banco o financiera (crédito prendario). Si existe prenda, la entidad suele figurar como beneficiaria en la póliza. Si ya es totalmente tuyo, elige "No".'
+      }),
       ...details),
     vehicleContact
   ];
@@ -84,7 +89,25 @@
       heroTitle: 'Tu auto. Tu tranquilidad.',
       noun: 'tu vehículo',
       stepShort: 'Vehículo',
-      details: []
+      sampleRef: 'SKY-000123',
+      details: [
+        optional('fasecolda', 'Marca, modelo o código Fasecolda', 'text', {
+          placeholder: 'Escribe para buscar tu vehículo',
+          full: true,
+          help: 'El código Fasecolda identifica exactamente la marca, línea y versión de tu vehículo en Colombia para calcular su valor comercial. Si no lo sabes, escribe la marca y modelo.'
+        }),
+        yesNo('samePolicyholder', '¿Asegurado y tomador son la misma persona?', {
+          chips: true,
+          optional: true,
+          help: 'El tomador es quien contrata y paga el seguro; el asegurado es el propietario o persona protegida. Marca "Sí" si tú eres ambos.'
+        }),
+        select('accessories', 'Accesorios', ['No tiene', 'Sí, registrar accesorios'], {
+          chips: true,
+          optional: true,
+          help: 'Elementos adicionales que no venían de fábrica con el vehículo (película de seguridad, sonido, rines especiales, exploradoras, etc.) y que deseas proteger.'
+        }),
+        optional('accessoriesDetail', 'Detalle o valor de accesorios', 'text', { placeholder: 'Ej. Película de seguridad, sonido ($ 2.500.000)', full: true, when: ['accessories', 'Sí, registrar accesorios'] })
+      ]
     },
     moto: {
       title: 'Motos',
@@ -94,6 +117,8 @@
       heroTitle: 'Tu moto. Tu tranquilidad.',
       noun: 'tu moto',
       stepShort: 'Moto',
+      sampleRef: 'SKY-M000123',
+      plateType: 'motoPlate',
       details: []
     },
     taxi: {
@@ -104,6 +129,7 @@
       heroTitle: 'Tu taxi. Tu tranquilidad.',
       noun: 'tu taxi',
       stepShort: 'Vehículo',
+      sampleRef: 'SKY-T000123',
       details: [optional('company', 'Empresa afiliadora', 'text', { placeholder: 'Nombre de la empresa', full: true })]
     },
     publico: {
@@ -115,9 +141,13 @@
       heroTitle: 'Tu transporte. Tu respaldo.',
       noun: 'tu vehículo',
       stepShort: 'Vehículo',
+      sampleRef: 'SKY-P000123',
       details: [
         optional('company', 'Empresa afiliadora', 'text', { placeholder: 'Nombre de la empresa' }),
-        optional('capacity', 'Capacidad de pasajeros', 'number', { placeholder: 'Ej. 40' })
+        optional('capacity', 'Capacidad de pasajeros', 'number', {
+          placeholder: 'Ej. 40',
+          help: 'Número máximo de pasajeros autorizados en la tarjeta de operación o licencia de tránsito del vehículo.'
+        })
       ]
     },
     pesado: {
@@ -128,7 +158,12 @@
       heroTitle: 'Tu carga. Tu tranquilidad.',
       noun: 'tu vehículo',
       stepShort: 'Vehículo',
-      details: [optional('cargoClass', 'Tipo de carga', 'text', { placeholder: 'Ej. Carga seca, refrigerada', full: true })]
+      sampleRef: 'SKY-C000123',
+      details: [optional('cargoClass', 'Tipo de carga', 'text', {
+        placeholder: 'Ej. Carga seca, refrigerada',
+        full: true,
+        help: 'Tipo principal de mercancía que transporta el vehículo (carga seca, refrigerada, materiales, maquinaria, etc.).'
+      })]
     }
   };
   const vehicleFlows = Object.fromEntries(Object.entries(vehicle).map(([key, cfg]) => [key, {
@@ -139,7 +174,8 @@
     badgeBottom: cfg.badgeBottom,
     vehicleImg: cfg.img,
     vehicleCover: Boolean(cfg.cover),
-    steps: individual(cfg.heroTitle, cfg.noun, cfg.stepShort, cfg.details),
+    sampleRef: cfg.sampleRef,
+    steps: individual(cfg.heroTitle, cfg.noun, cfg.stepShort, cfg.details, cfg.plateType || 'plate'),
     documentHint: 'Podrás compartir el documento de identidad, la tarjeta de propiedad y, si aplica, la Cámara de Comercio con tu asesor por WhatsApp.'
   }]));
   vehicleFlows.colectiva = {
@@ -150,8 +186,9 @@
     badgeBottom: 'Flotas y colectivos',
     vehicleImg: 'assets/vehicles/colectiva.webp',
     vehicleCover: false,
+    sampleRef: 'SKY-F000123',
     steps: [
-      vehicleApplicant('Tu flota. Tu respaldo.'),
+      vehicleApplicant('Tu flota. Tu respaldo.', 'Vehículos'),
       metaStep({
         title: 'Vehículos',
         shortLabel: 'Vehículos',
@@ -159,7 +196,10 @@
         heroSubtitle: 'Agrega los vehículos de tu solicitud.',
         sectionTitle: 'Vehículos de la flota',
         nextLabel: 'Continuar a Contacto →'
-      }, field('fleet', 'Vehículos de la solicitud', 'fleet', { full: true })),
+      }, field('fleet', 'Vehículos de la solicitud', 'fleet', {
+        full: true,
+        help: 'Agrega cada vehículo de la flota con su placa, año y si tiene prenda financiera (financiación vigente con banco o financiera).'
+      })),
       vehicleContact
     ],
     documentHint: 'Ten a mano los documentos del solicitante y las tarjetas de propiedad de los vehículos para compartirlos con el asesor.'

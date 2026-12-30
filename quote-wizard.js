@@ -12,7 +12,7 @@
   const flows = window.SKY_QUOTE_FLOWS;
   const currency = new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 });
   const year = new Date().getFullYear();
-  let flow, branch, stepIndex, values, context, trigger, previousFlow;
+  let flow, branch, stepIndex, values, context, trigger, previousFlow, attachedDocs = {};
 
   const WORLD_ICONS = {
     heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.7a5.5 5.5 0 0 0-7.8 0L12 6.8l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 22l8.8-8.5a5.5 5.5 0 0 0 0-7.8Z"/></svg>',
@@ -36,7 +36,8 @@
 
   function control(field, value) {
     const definitions = {
-      plate: { type: 'text', pattern: '[A-Za-z0-9]{5,7}', maxLength: 7, placeholder: 'ABC123', autocomplete: 'off' },
+      plate: { type: 'text', pattern: '[A-Za-z]{3}[0-9]{3}', maxLength: 6, placeholder: 'Ej. ABC123', autocomplete: 'off' },
+      motoPlate: { type: 'text', pattern: '[A-Za-z]{3}[0-9]{2}[A-Za-z0-9]', maxLength: 6, placeholder: 'Ej. ABC12D', autocomplete: 'off' },
       ciiu: { type: 'text', pattern: '[0-9]{4}', maxLength: 4, inputMode: 'numeric' },
       year: { type: 'number', min: 1900, max: year + 2 },
       number: { type: 'number', min: 0 },
@@ -62,9 +63,140 @@
     return input;
   }
 
+  function validateSpanishDocument(idType, raw) {
+    const clean = (raw || '').trim();
+    if (!clean) return 'Ingresa tu número de documento.';
+    if (/^([0-9])\1+$/.test(clean.replace(/[\s.-]/g, ''))) return 'Ingresa un número de documento real (no todos los dígitos iguales).';
+    if (idType === 'Cédula de ciudadanía') {
+      if (!/^[0-9]{6,10}$/.test(clean)) return 'La cédula de ciudadanía debe tener entre 6 y 10 dígitos numéricos.';
+    } else if (idType === 'NIT') {
+      if (!/^[0-9]{8,10}(-[0-9])?$/.test(clean)) return 'Ingresa un NIT válido de 8 a 10 dígitos (puedes incluir -dígito de verificación).';
+    } else if (idType === 'Cédula de extranjería') {
+      if (!/^[A-Za-z0-9]{5,12}$/.test(clean)) return 'Ingresa una cédula de extranjería válida (5 a 12 caracteres).';
+    } else if (clean.length < 5) {
+      return 'Ingresa un número de documento válido de al menos 5 caracteres.';
+    }
+    return '';
+  }
+
+  function validateActiveStepSpanish() {
+    const seq = steps();
+    const curStep = seq[stepIndex];
+    if (!curStep) return true;
+    const activeWrappers = [...content.querySelectorAll('[data-field]:not([hidden])')];
+    const currentVals = { ...values };
+    for (const w of activeWrappers) currentVals[w.dataset.field] = read(w);
+
+    for (const wrapper of activeWrappers) {
+      const key = wrapper.dataset.field;
+      const type = wrapper.dataset.type;
+      const field = curStep.fields.find(f => f.key === key);
+      if (!field) continue;
+
+      // Clear previous custom validity
+      wrapper.querySelectorAll('input, select, textarea').forEach(el => el.setCustomValidity(''));
+
+      if (type === 'select' && wrapper.querySelector('input[type="radio"]')) {
+        if (!field.optional && !currentVals[key]) {
+          const firstRadio = wrapper.querySelector('input[type="radio"]');
+          firstRadio.setCustomValidity(`Selecciona una opción para "${field.label}".`);
+          firstRadio.reportValidity();
+          return false;
+        }
+        continue;
+      }
+      if (['fleet', 'family'].includes(type)) {
+        for (const row of wrapper.querySelectorAll('.wizard-row')) {
+          for (const inp of row.querySelectorAll('[data-row-field]')) {
+            inp.setCustomValidity('');
+            const val = inp.value.trim();
+            if (inp.required && !val) {
+              inp.setCustomValidity('Completa este campo.');
+              inp.reportValidity();
+              return false;
+            }
+            if (inp.dataset.rowField === 'plate' && val && !/^[A-Za-z]{3}[0-9]{2}[A-Za-z0-9]$/.test(val)) {
+              inp.setCustomValidity('Ingresa una placa válida (ej. ABC123).');
+              inp.reportValidity();
+              return false;
+            }
+          }
+        }
+        continue;
+      }
+      const input = wrapper.querySelector('input, select, textarea');
+      if (!input) continue;
+      const val = read(wrapper);
+
+      if (type === 'consent' && !val) {
+        input.setCustomValidity('Debes autorizar el tratamiento de tus datos para continuar.');
+        input.reportValidity();
+        return false;
+      }
+      if (!field.optional && !val) {
+        input.setCustomValidity(`Completa el campo "${field.label}".`);
+        input.reportValidity();
+        return false;
+      }
+      if (key === 'document' && val) {
+        const docErr = validateSpanishDocument(currentVals.idType || values.idType, val);
+        if (docErr) {
+          input.setCustomValidity(docErr);
+          input.reportValidity();
+          return false;
+        }
+      }
+      if (type === 'plate' && val && !/^[A-Z]{3}[0-9]{3}$/.test(val)) {
+        input.setCustomValidity('Ingresa una placa válida de 6 caracteres (ej. ABC123).');
+        input.reportValidity();
+        return false;
+      }
+      if (type === 'motoPlate' && val && !/^[A-Z]{3}[0-9]{2}[A-Z0-9]$/.test(val)) {
+        input.setCustomValidity('Ingresa una placa válida de moto (ej. ABC12D).');
+        input.reportValidity();
+        return false;
+      }
+      if (type === 'year' && val) {
+        const y = Number(val);
+        if (!Number.isInteger(y) || y < 1900 || y > year + 2) {
+          input.setCustomValidity(`Ingresa un año válido entre 1900 y ${year + 2}.`);
+          input.reportValidity();
+          return false;
+        }
+      }
+      if (type === 'tel' && val && !/^[+0-9 ]{7,20}$/.test(val)) {
+        input.setCustomValidity('Ingresa un número de celular válido (7 a 20 dígitos).');
+        input.reportValidity();
+        return false;
+      }
+      if (type === 'email' && val && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+        input.setCustomValidity('Ingresa un correo electrónico válido (ej. nombre@correo.com).');
+        input.reportValidity();
+        return false;
+      }
+      if (type === 'ciiu' && val && !/^[0-9]{4}$/.test(val)) {
+        input.setCustomValidity('El código CIIU debe tener 4 dígitos numéricos.');
+        input.reportValidity();
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function makeHelpTrigger(text, label) {
+    const btn = element('button', 'i', 'field-help-btn');
+    btn.type = 'button';
+    btn.dataset.help = text;
+    btn.setAttribute('aria-label', 'Explicación sobre ' + label);
+    return btn;
+  }
+
   function listControl(field, items) {
     const root = element('fieldset', '', 'wizard-list');
-    root.append(element('legend', field.label));
+    const legend = element('legend', '');
+    legend.append(document.createTextNode(field.label));
+    if (field.help) legend.append(document.createTextNode(' '), makeHelpTrigger(field.help, field.label));
+    root.append(legend);
     const list = element('div', '', 'wizard-rows');
     const family = field.type === 'family';
     const definitions = family
@@ -105,7 +237,9 @@
     if (['fleet', 'family'].includes(field.type)) return listControl(field, value);
     if (field.type === 'select' && field.chips) {
       const group = element('fieldset', '', 'wizard-options wizard-chips');
-      const leg = element('legend', field.label);
+      const leg = element('legend', '');
+      leg.append(document.createTextNode(field.label));
+      if (field.help) leg.append(document.createTextNode(' '), makeHelpTrigger(field.help, field.label));
       group.append(leg);
       const wrap = element('div', '', 'wizard-chip-list');
       for (const option of field.choices) {
@@ -124,7 +258,9 @@
     }
     if (field.type === 'checkboxes') {
       const group = element('fieldset', '', field.chips ? 'wizard-options wizard-chips' : 'wizard-options');
-      const head = element('legend', field.label);
+      const head = element('legend', '');
+      head.append(document.createTextNode(field.label));
+      if (field.help) head.append(document.createTextNode(' '), makeHelpTrigger(field.help, field.label));
       group.append(head);
       if (field.hint) group.append(element('small', field.hint, 'wizard-field-hint'));
       const container = field.chips ? element('div', '', 'wizard-chip-list') : group;
@@ -157,8 +293,11 @@
       label.append(input, field.label);
       return label;
     }
-    const label = element('label', field.label + (field.optional ? ' (opcional)' : ' *'));
-    label.append(control(field, value));
+    const label = element('label', '');
+    const textSpan = element('span', '', 'wizard-label-row');
+    textSpan.append(document.createTextNode(field.label + (field.optional ? ' (opcional)' : ' *')));
+    if (field.help) textSpan.append(makeHelpTrigger(field.help, field.label));
+    label.append(textSpan, control(field, value));
     return label;
   }
 
@@ -174,7 +313,7 @@
     }
     const input = wrapper.querySelector('input, select, textarea');
     if (type === 'consent' || type === 'toggle') return input.checked ? (type === 'toggle' ? 'Sí' : true) : '';
-    return type === 'plate' ? input.value.trim().toUpperCase() : input.value.trim();
+    return (type === 'plate' || type === 'motoPlate') ? input.value.trim().toUpperCase() : input.value.trim();
   }
 
   function updatePymesTotal() {
@@ -698,7 +837,11 @@
     const top = element('div', '', 'veh-topbar');
     const backPill = element('button', '‹ Volver a Vehículos', 'world-pill-btn');
     backPill.type = 'button';
-    backPill.addEventListener('click', () => dialog.close());
+    function exitVehicle(destination) {
+      dialog.close();
+      document.dispatchEvent(new CustomEvent('sky:vehicle-exit', {detail: destination}));
+    }
+    backPill.addEventListener('click', () => exitVehicle('vehicles'));
     const banner = element('div', '', 'veh-banner');
     banner.append(
       element('strong', 'PROTEGEMOS LO QUE MÁS IMPORTA'),
@@ -710,7 +853,7 @@
     top.append(backPill, banner, logo);
     root.append(top);
 
-    const layout = element('div', '', 'veh-layout');
+    const layout = element('div', '', 'veh-layout' + ((stepIndex > 0 || reviewing) ? ' is-step-compact' : ''));
 
     // Far-left sidebar ("Pólizas de seguros" with Vehículos active, matching Drive mockup)
     const sidebar = element('aside', '', 'veh-sidebar');
@@ -772,13 +915,9 @@
     card.append(closeBtn);
 
     const cur = reviewing ? null : sequence[stepIndex];
-    const head = element('div', '', 'veh-card-head');
+    const head = element('div', '', 'veh-card-head' + (reviewing ? ' is-review' : ''));
     if (reviewing) {
-      head.append(
-        element('small', 'SOLICITUD LISTA PARA ENVIAR', 'veh-review-kicker'),
-        element('h2', 'Revisa tu solicitud'),
-        element('p', 'Verifica tus datos antes de enviarlos por WhatsApp.')
-      );
+      head.append(element('small', 'BORRADOR PREPARADO', 'veh-review-kicker'));
     } else {
       head.append(
         element('h2', cur.heroTitle || flow.title),
@@ -803,7 +942,39 @@
 
     const body = element('div', '', 'veh-card-body');
     if (reviewing) {
-      showReview(body);
+      const details = rows();
+      if (context.insurer) details.unshift(['Aseguradora de preferencia', context.insurer]);
+      const docNames = Object.entries(attachedDocs).filter(([, name]) => name).map(([, name]) => name);
+      if (docNames.length) details.push(['Documentos listos para compartir', docNames.join(', ')]);
+      send.href = buildWhatsappUrl(details);
+
+      const doneBox = element('div', '', 'veh-sent-box');
+      const emblem = element('span', '', 'veh-review-emblem');
+      emblem.innerHTML = WORLD_ICONS.check;
+      doneBox.append(
+        emblem,
+        element('h2', '¡Tu borrador está listo!', 'veh-sent-title'),
+        element('p', 'Confirma el envío en WhatsApp para que nuestro equipo gestione tu cotización y te presente las opciones disponibles.', 'veh-sent-sub')
+      );
+
+      const refCard = element('div', '', 'veh-ref-card');
+      const refLeft = element('div', '');
+      refLeft.append(
+        element('small', 'Referencia visual de ejemplo'),
+        element('strong', flow.sampleRef || 'SKY-000123')
+      );
+      refCard.append(refLeft, element('span', 'Ejemplo visual', 'veh-ref-tag'));
+      doneBox.append(refCard);
+
+      const summaryWrap = element('details', '', 'veh-summary-details');
+      summaryWrap.append(element('summary', 'Ver resumen de datos y enlace de WhatsApp'));
+      const list = element('dl', '', 'wizard-summary');
+      for (const [label, value] of details) list.append(element('dt', label), element('dd', value));
+      summaryWrap.append(list);
+      if (flow.documentHint) summaryWrap.append(element('p', flow.documentHint, 'wizard-hint'));
+      doneBox.append(summaryWrap);
+
+      body.append(doneBox);
     } else {
       if (cur.sectionTitle) body.append(element('h3', cur.sectionTitle, 'veh-section-title'));
       const grid = element('div', '', 'wizard-fields veh-fields');
@@ -811,11 +982,43 @@
       body.append(grid);
       if (cur.docs) {
         const docs = element('div', '', 'veh-docs');
-        for (const [docTitle, docSub] of cur.docs) {
+        for (const doc of cur.docs) {
+          if (doc.when && values[doc.when[0]] !== doc.when[1]) {
+            delete attachedDocs[doc.key];
+            continue;
+          }
           const row = element('div', '', 'veh-doc-row');
           const txt = element('div', '');
-          txt.append(element('strong', docTitle), element('small', docSub));
-          row.append(txt, element('span', 'Enviar por WhatsApp', 'veh-doc-tag'));
+          txt.append(element('strong', doc.title), element('small', attachedDocs[doc.key] ? `Seleccionado: ${attachedDocs[doc.key]}` : doc.sub));
+          const actionsWrap = element('div', '', 'veh-doc-actions');
+          const attachLbl = element('label', attachedDocs[doc.key] ? 'Cambiar' : 'Adjuntar +', 'veh-doc-tag');
+          const fileInp = element('input');
+          fileInp.type = 'file';
+          fileInp.accept = 'image/*,.pdf';
+          fileInp.hidden = true;
+          const removeBtn = element('button', '×', 'veh-doc-remove');
+          removeBtn.type = 'button';
+          removeBtn.hidden = !attachedDocs[doc.key];
+          removeBtn.setAttribute('aria-label', 'Quitar ' + doc.title);
+          removeBtn.addEventListener('click', () => {
+            delete attachedDocs[doc.key];
+            fileInp.value = '';
+            txt.querySelector('small').textContent = doc.sub;
+            attachLbl.firstChild.textContent = 'Adjuntar +';
+            removeBtn.hidden = true;
+          });
+          fileInp.addEventListener('change', e => {
+            const f = e.target.files?.[0];
+            if (f) {
+              attachedDocs[doc.key] = f.name;
+              txt.querySelector('small').textContent = `Seleccionado: ${f.name}`;
+              attachLbl.firstChild.textContent = 'Cambiar';
+              removeBtn.hidden = false;
+            }
+          });
+          attachLbl.append(fileInp);
+          actionsWrap.append(attachLbl, removeBtn);
+          row.append(txt, actionsWrap);
           docs.append(row);
         }
         body.append(docs);
@@ -823,21 +1026,33 @@
     }
     card.append(body);
 
-    const actions = element('div', '', 'veh-actions');
-    const prevBtn = element('button', stepIndex === 0 ? '‹ Volver' : '‹ Atrás', 'veh-back-btn');
-    prevBtn.type = 'button';
-    prevBtn.addEventListener('click', goBack);
-    actions.append(prevBtn);
+    const actions = element('div', '', 'veh-actions' + (reviewing ? ' is-sent' : ''));
     if (reviewing) {
-      const wa = element('a', 'Enviar solicitud →', 'veh-next-btn');
-      wa.href = send.href;
-      wa.target = '_blank';
-      wa.rel = 'noopener noreferrer';
-      actions.append(wa);
+      const btnRow = element('div', '', 'veh-sent-btns');
+      const waBtn = element('a', 'Abrir borrador en WhatsApp ↗', 'veh-next-btn');
+      waBtn.href = send.href;
+      waBtn.target = '_blank';
+      waBtn.rel = 'noopener noreferrer';
+      const toCity = element('button', 'Volver a Mundo Sky', 'veh-back-btn');
+      toCity.type = 'button';
+      toCity.addEventListener('click', () => exitVehicle('city'));
+      btnRow.append(waBtn, toCity);
+      const another = element('button', 'Cotizar otro seguro →', 'veh-wa-reopen');
+      another.type = 'button';
+      another.addEventListener('click', () => exitVehicle('vehicles'));
+      const editLink = element('button', '‹ Volver y editar datos', 'veh-edit-link');
+      editLink.type = 'button';
+      editLink.addEventListener('click', goBack);
+      const footLinks = element('div', '', 'veh-sent-links');
+      footLinks.append(editLink, another);
+      actions.append(btnRow, footLinks);
     } else {
+      const prevBtn = element('button', stepIndex === 0 ? '‹ Volver' : '‹ Atrás', 'veh-back-btn');
+      prevBtn.type = 'button';
+      prevBtn.addEventListener('click', goBack);
       const nextBtn = element('button', cur.nextLabel || 'Continuar →', 'veh-next-btn');
       nextBtn.type = 'submit';
-      actions.append(nextBtn);
+      actions.append(prevBtn, nextBtn);
     }
     card.append(actions);
 
@@ -878,6 +1093,11 @@
       else if (flow.world === 'vehiculo') renderVehiculo(sequence, reviewing);
       if (!choosing && !reviewing) updateConditions();
       dialog.scrollTop = 0;
+      const focusTarget = content.querySelector('.veh-card input:not([type="hidden"]), .veh-card select, .veh-sent-title, h2');
+      if (focusTarget) {
+        if (!focusTarget.matches('input,select,textarea,button,a')) focusTarget.tabIndex = -1;
+        focusTarget.focus({ preventScroll: true });
+      }
       return;
     }
 
@@ -903,28 +1123,54 @@
     title.focus({ preventScroll: true });
   }
 
-  form.addEventListener('change', () => {
+  form.noValidate = true;
+  form.addEventListener('change', event => {
+    if (event.target.matches('input, select, textarea')) event.target.setCustomValidity('');
+    if (event.target.closest('[data-field="idType"]') && event.target.value !== 'NIT') {
+      delete attachedDocs.doc_camara;
+    }
     if (steps()[stepIndex]) updateConditions();
   });
-  form.addEventListener('input', () => {
+  form.addEventListener('input', event => {
+    if (event.target.matches('input, select, textarea')) event.target.setCustomValidity('');
     updatePymesTotal();
   });
   form.addEventListener('submit', event => {
     event.preventDefault();
-    if (!steps()[stepIndex]) return;
+    const seq = steps();
+    if (!seq[stepIndex]) return;
+    if (!validateActiveStepSpanish()) return;
     save();
+    if (values.idType !== 'NIT') delete attachedDocs.doc_camara;
     stepIndex++;
+    if (flow.world === 'vehiculo' && stepIndex === seq.length) {
+      const details = rows();
+      if (context.insurer) details.unshift(['Aseguradora de preferencia', context.insurer]);
+      const docNames = Object.entries(attachedDocs).filter(([, name]) => name).map(([, name]) => name);
+      if (docNames.length) details.push(['Documentos listos para compartir', docNames.join(', ')]);
+      const waUrl = buildWhatsappUrl(details);
+      send.href = waUrl;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
     render();
   });
   back.addEventListener('click', goBack);
   dialog.querySelector('[data-wizard-close]').addEventListener('click', () => dialog.close());
+  function setBackgroundInert(state) {
+    ['#app-main', '#world-header', '#world-footer'].forEach(sel => {
+      const el = document.querySelector(sel);
+      if (el) el.inert = state;
+    });
+  }
   dialog.addEventListener('close', () => {
+    setBackgroundInert(false);
     if (trigger?.isConnected) trigger.focus();
     content.replaceChildren();
     send.removeAttribute('href');
     delete dialog.dataset.world;
     dialog.style.removeProperty('--world-bg');
     values = {};
+    attachedDocs = {};
   });
 
   window.SkyQuotes = {
@@ -935,9 +1181,11 @@
       trigger = document.activeElement;
       context = options;
       values = {};
+      attachedDocs = {};
       branch = null;
       previousFlow = null;
       stepIndex = flow.choices ? -1 : 0;
+      setBackgroundInert(true);
       dialog.showModal();
       render();
     }
